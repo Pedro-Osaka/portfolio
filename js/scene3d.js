@@ -544,7 +544,8 @@
     if (performance.now() - lastT > 90) view.velYaw = 0; // soltou parado: sem inércia
     view.velYaw = Math.max(-3, Math.min(3, view.velYaw));
     if (moved <= 6 && e.type === "pointerup") {
-      const p = local(e); const n = pick(p.x, p.y);
+      // abre o que está destacado (o mesmo da dica); no toque, o que está sob o dedo
+      const p = local(e); const n = (e.pointerType === "mouse" && hover) || pick(p.x, p.y);
       if (n) go(n);
     }
     lastInteract = performance.now();
@@ -558,7 +559,7 @@
 
   // paralaxe leve com o cursor sobre a janela (só mouse)
   window.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || reduceMotion.matches || dragging) return;
+    if (e.pointerType !== "mouse" || reduceMotion.matches || dragging || hover) return; // com destaque, a cena fica parada
     view.tParYaw = (e.clientX / window.innerWidth - .5) * .35;
     view.tParPitch = view.dragPitch > .5 ? 0 : Math.max(-.08, Math.min(.1, (e.clientY / window.innerHeight - .5) * .2));
   }, { passive: true });
