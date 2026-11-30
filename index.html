@@ -44,20 +44,22 @@
   }
   </script>
 
-  <!-- Aplica o tema antes da pintura para evitar flash -->
+  <!-- Aplica o tema antes da pintura para evitar flash e marca que há JavaScript -->
   <script>
     (function () {
+      document.documentElement.classList.add("js");
       try { var t = localStorage.getItem("portfolio-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
@@ -66,47 +68,76 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
     <symbol id="i-theme" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></g></symbol>
   </svg>
 
-  <header class="site-header">
+  <header class="site-header is-home">
     <div class="container header-inner">
-      <a href="#inicio" class="brand"><span class="brand-mark" aria-hidden="true">PH</span><span>Pedro Henrique</span></a>
+      <a href="#inicio" class="brand" aria-label="Pedro Henrique, início"><span class="brand-mark" aria-hidden="true">PH</span><span class="brand-name">Pedro Henrique</span></a>
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
         <ul>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#experiencia">Experiência</a></li>
           <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#casos">Casos técnicos</a></li>
-          <li><a href="#laboratorios">Laboratórios</a></li>
-          <li><a href="#certificacoes">Certificações</a></li>
+          <li><a href="#painel">Painel</a></li>
+          <li><a href="#casos">Casos</a></li>
+          <li><a href="#laboratorios">Labs</a></li>
+          <li><a href="#stack">Stack</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema claro ou escuro"><svg width="20" height="20"><use href="#i-theme"/></svg></button>
-        <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+        <a class="icon-btn" href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener" aria-label="GitHub de Pedro (abre em nova aba)"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema claro ou escuro"><svg width="18" height="18" aria-hidden="true"><use href="#i-theme"/></svg></button>
+        <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu"><svg width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
 
-    <section id="inicio" class="hero">
+    <!-- HERO ------------------------------------------------------------- -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="mono kicker">Sistemas de Informação · 4º período · Resende, RJ</p>
-        <h1>Pedro Henrique da Silva Pereira</h1>
-        <p class="hero-headline">Suporte e Infraestrutura de TI <span aria-hidden="true">|</span> Automação e Sistemas</p>
-        <p class="hero-lead">
-          Atuo no suporte e na infraestrutura de TI de uma empresa de transporte, com Windows, Active Directory,
-          GPO e redes. Em paralelo, desenvolvo ferramentas e sistemas em Python e JavaScript para automatizar
-          tarefas reais — com testes automatizados e documentação.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projetos">Ver projetos</a>
-          <a class="btn" href="assets/curriculo-pedro-henrique.pdf" download><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>Currículo (PDF)</a>
-          <a class="btn" href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-          <a class="btn" href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <div class="hero-copy">
+          <p class="availability"><span class="pulse" aria-hidden="true"></span>Aberto a oportunidades · estágio ou emprego</p>
+          <p class="mono hero-prompt" aria-hidden="true"><span class="prompt-user">pedro@infra</span>:<span class="prompt-path">~</span>$ whoami</p>
+          <h1 id="hero-title"><span class="h1-first">Pedro Henrique</span> <span class="h1-last">da Silva Pereira</span></h1>
+          <p class="hero-headline">Suporte e Infraestrutura de TI <span class="sep" aria-hidden="true">/</span> Automação e Sistemas</p>
+          <p class="hero-lead">
+            Atuo na equipe de suporte e infraestrutura de TI de uma empresa de transporte, com Windows,
+            Active Directory, GPO e redes. Quando um problema se repete, escrevo uma ferramenta para resolvê-lo:
+            projetos em Python e JavaScript, com testes e documentação.
+          </p>
+          <ul class="hero-skills" aria-label="Especialidades">
+            <li>Windows Server</li><li>Active Directory</li><li>GPO</li><li>DNS · DHCP</li><li>Redes</li><li>Python</li>
+          </ul>
+          <div class="actions hero-actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a class="btn" href="#projetos"><svg width="18" height="18" aria-hidden="true"><use href="#i-grid"/></svg>Portfólio</a>
+            <a class="btn" href="assets/curriculo-pedro-henrique.pdf" download><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>Currículo <span class="btn-hint">PDF</span></a>
+            <a class="btn" href="mailto:contatopedromarketinglab@gmail.com"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>E-mail</a>
+          </div>
         </div>
+
+        <div class="hero-visual">
+          <div class="viewport" data-tilt-off>
+            <div class="viewport-bar mono" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span>infra.map</span>
+              <span class="viewport-hint">3D · mova o cursor</span>
+            </div>
+            <div class="scene-wrap">
+              <canvas id="infra-scene" role="img" aria-label="Ilustração 3D de uma infraestrutura em três camadas: rede (switch, estações e Wi-Fi de visitantes isolado), serviços Windows (AD DS, DNS, DHCP, GPO e servidor de arquivos) e automação (scripts Python e PowerShell)."></canvas>
+              <div class="scene-fallback">
         <svg class="hero-topology" viewBox="0 0 410 250" aria-hidden="true" focusable="false">
           <line class="ht-e" x1="90" y1="30" x2="150" y2="30"/>
           <line class="ht-e" x1="250" y1="30" x2="310" y2="30"/>
@@ -139,31 +170,55 @@
           <circle class="ht-dot" cx="250" cy="176" r="3"/>
           <text class="ht-l ht-s" x="380" y="122">LAN</text><text class="ht-l" x="345" y="240">visitantes</text>
         </svg>
+              </div>
+            </div>
+            <div class="viewport-legend mono" aria-hidden="true">
+              <span><i class="lg lg-line"></i>em uso</span>
+              <span><i class="lg lg-dash"></i>isolado / planejado</span>
+              <span><i class="lg lg-dot"></i>tráfego ilustrativo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero-meta">
+          <div><dt>Atuação</dt><dd>Jovem Aprendiz · equipe de TI</dd><dd class="meta-sub">Transmargoo · desde abr/2026</dd></div>
+          <div><dt>Formação</dt><dd>Sistemas de Informação</dd><dd class="meta-sub">4º período · Faculdade Dom Bosco (AEDB)</dd></div>
+          <div><dt>Base</dt><dd>Resende, RJ</dd><dd class="meta-sub">Sul Fluminense ou remoto</dd></div>
+          <div><dt>Foco</dt><dd>Suporte · Infraestrutura · Redes</dd><dd class="meta-sub">próximo passo: cibersegurança</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="sobre" class="section">
+    <!-- SOBRE ------------------------------------------------------------ -->
+    <section id="sobre" class="section" aria-labelledby="sobre-title">
       <div class="container about">
-        <img class="about-photo" src="assets/images/pedro-henrique.jpg" alt="Foto de Pedro Henrique da Silva Pereira" width="800" height="800" loading="lazy">
-        <div>
-          <p class="mono eyebrow">01 · Sobre</p>
-          <h2>Duas frentes que se complementam</h2>
-          <p>
+        <figure class="about-photo reveal">
+          <img src="assets/images/pedro-henrique.jpg" alt="Foto de Pedro Henrique da Silva Pereira" width="800" height="800" loading="lazy" decoding="async">
+          <figcaption class="mono">Resende, RJ</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="eyebrow"><span>01</span>Sobre</p>
+          <h2 id="sobre-title">Duas frentes que se complementam</h2>
+          <p class="lead-text">
             Sou estudante de Sistemas de Informação na Faculdade Dom Bosco (AEDB). Comecei no suporte dos
             laboratórios de informática da faculdade e hoje sou Jovem Aprendiz na equipe de TI da Transmargoo,
             onde atendo usuários, mantenho estações e servidores Windows e participo da gestão de Active Directory e GPO.
           </p>
           <div class="about-grid">
             <div class="about-col">
+              <p class="mono about-tag">infra/</p>
               <h3>Infraestrutura e suporte</h3>
               <p>Minha trajetória principal: atendimento N1/N2, hardware, Windows e Windows Server, Active Directory, GPO, DHCP/DNS e redes.</p>
             </div>
             <div class="about-col">
+              <p class="mono about-tag">dev/</p>
               <h3>Desenvolvimento e automação</h3>
               <p>Ferramentas que resolvem problemas que encontro no dia a dia: um utilitário de manutenção Windows, um assistente acadêmico e um sistema de relatórios.</p>
             </div>
           </div>
-          <p class="muted small">
+          <p class="muted small ai-note">
             Uso assistentes de IA (Claude Code, Codex) no desenvolvimento. As decisões, a validação por testes e a revisão são minhas,
             e cada projeto informa o que foi testado e o que ainda falta.
           </p>
@@ -171,92 +226,145 @@
       </div>
     </section>
 
-    <section id="experiencia" class="section section-alt">
+    <!-- EXPERIÊNCIA ------------------------------------------------------ -->
+    <section id="experiencia" class="section section-alt" aria-labelledby="exp-title">
       <div class="container">
-        <p class="mono eyebrow">02 · Experiência</p>
-        <h2>Experiência profissional</h2>
-        <div class="timeline" id="experience-container"></div>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>02</span>Experiência</p>
+          <h2 id="exp-title">Experiência e formação</h2>
+          <p class="section-lead">O que fiz em cada função, com período. Sem cargos inflados: aprendiz e estagiário, com as entregas reais de cada um.</p>
+        </div>
+        <ol class="timeline" id="experience-container"></ol>
+        <div class="edu-row" id="education-container"></div>
       </div>
     </section>
 
-    <section id="projetos" class="section">
+    <!-- PROJETOS --------------------------------------------------------- -->
+    <section id="projetos" class="section" aria-labelledby="proj-title">
       <div class="container">
-        <p class="mono eyebrow">03 · Projetos</p>
-        <h2>Projetos</h2>
-        <p class="section-lead">Cada projeto mostra o problema, o que foi construído, como foi testado e as limitações atuais. Os status refletem o estado real do código.</p>
-        <h3 class="group-title">Em destaque</h3>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>03</span>Projetos</p>
+          <h2 id="proj-title">Projetos</h2>
+          <p class="section-lead">Cada projeto mostra o problema, o que foi construído, como foi testado e as limitações atuais. Os status refletem o estado real do código.</p>
+        </div>
+        <ul class="status-legend mono" aria-label="Legenda de status">
+          <li><span class="sdot sdot-ok"></span>pronto para uso</li>
+          <li><span class="sdot sdot-wip"></span>em desenvolvimento ou documentação</li>
+          <li><span class="sdot sdot-neutral"></span>especificação ou interno</li>
+        </ul>
         <div class="project-grid" id="projects-container"></div>
         <h3 class="group-title">Outros projetos</h3>
         <div class="project-grid project-grid--compact" id="projects-others"></div>
-        <p class="section-more"><a href="https://github.com/Pedro-Osaka?tab=repositories" target="_blank" rel="noopener">Todos os repositórios no GitHub <span aria-hidden="true">→</span></a></p>
+        <p class="section-more"><a href="https://github.com/Pedro-Osaka?tab=repositories" target="_blank" rel="noopener">Todos os repositórios no GitHub <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
-    <section id="casos" class="section section-alt">
+    <!-- PAINEL ----------------------------------------------------------- -->
+    <section id="painel" class="section section-alt" aria-labelledby="painel-title">
       <div class="container">
-        <p class="mono eyebrow">04 · Casos técnicos</p>
-        <h2>Casos técnicos</h2>
-        <p class="section-lead">Ocorrências reais de suporte em ambiente corporativo, descritas sem nomes, setores ou dados internos.</p>
-        <div class="card-grid" id="casos-container"></div>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>04</span>Painel</p>
+          <h2 id="painel-title">Painel</h2>
+          <p class="section-lead">Indicadores calculados a partir do conteúdo deste site e dos READMEs dos projetos. Os números do GitHub são um retrato com data, não um contador ao vivo.</p>
+        </div>
+        <div class="dash" id="dashboard-container"></div>
       </div>
     </section>
 
-    <section id="laboratorios" class="section">
+    <!-- CASOS ------------------------------------------------------------ -->
+    <section id="casos" class="section" aria-labelledby="casos-title">
       <div class="container">
-        <p class="mono eyebrow">05 · Laboratórios</p>
-        <h2>Laboratórios</h2>
-        <p class="section-lead">Ambiente próprio de estudo em máquinas virtuais. Só aparece como concluído o que tiver evidências documentadas.</p>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>05</span>Casos técnicos</p>
+          <h2 id="casos-title">Casos técnicos</h2>
+          <p class="section-lead">Ocorrências reais de suporte em ambiente corporativo, descritas sem nomes, setores ou dados internos.</p>
+        </div>
+        <div class="case-grid" id="casos-container"></div>
+      </div>
+    </section>
+
+    <!-- LABS ------------------------------------------------------------- -->
+    <section id="laboratorios" class="section section-alt" aria-labelledby="labs-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>06</span>Laboratórios</p>
+          <h2 id="labs-title">Laboratórios</h2>
+          <p class="section-lead">Ambiente próprio de estudo em máquinas virtuais. Só aparece como concluído o que tiver evidências documentadas.</p>
+        </div>
         <div class="lab-list" id="labs-container"></div>
       </div>
     </section>
 
-    <section id="tecnologias" class="section section-alt">
+    <!-- STACK ------------------------------------------------------------ -->
+    <section id="stack" class="section" aria-labelledby="stack-title">
       <div class="container">
-        <p class="mono eyebrow">06 · Tecnologias</p>
-        <h2>Tecnologias e onde as usei</h2>
-        <div class="tech-groups" id="tech-container"></div>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>07</span>Tech Stack</p>
+          <h2 id="stack-title">Tecnologias e onde as usei</h2>
+          <p class="section-lead">O nível diz onde cada tecnologia foi usada de fato: no trabalho, nos meus projetos, em curso concluído ou ainda em estudo.</p>
+        </div>
+        <ul class="level-legend mono" id="level-legend" aria-label="Legenda de níveis"></ul>
+        <div class="stack-panel" id="stack-container"></div>
+        <details class="stack-details">
+          <summary>Onde usei cada tecnologia, em detalhe</summary>
+          <div class="tech-groups" id="tech-container"></div>
+        </details>
       </div>
     </section>
 
-    <section id="certificacoes" class="section">
+    <!-- CERTIFICAÇÕES ---------------------------------------------------- -->
+    <section id="certificacoes" class="section section-alt" aria-labelledby="cert-title">
       <div class="container">
-        <p class="mono eyebrow">07 · Formação e certificações</p>
-        <h2>Formação e certificações</h2>
-        <div class="card-grid">
-          <article class="card">
-            <p class="mono card-kicker">Graduação</p>
-            <h3>Bacharelado em Sistemas de Informação</h3>
-            <p class="muted">Faculdade Dom Bosco (AEDB) · 4º período · em andamento</p>
-          </article>
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>08</span>Certificações</p>
+          <h2 id="cert-title">Certificações</h2>
+          <p class="section-lead">Cursos concluídos. Só tem link quando há verificação pública.</p>
         </div>
-        <div class="card-grid cert-grid" id="cert-container"></div>
+        <div class="cert-grid" id="cert-container"></div>
       </div>
     </section>
 
-    <section id="contato" class="section section-alt">
-      <div class="container contact">
-        <div>
-          <p class="mono eyebrow">08 · Contato</p>
-          <h2>Contato</h2>
-          <p class="section-lead">Aberto a oportunidades de estágio e emprego em suporte técnico, infraestrutura e redes.</p>
-          <ul class="contact-list">
-            <li><a href="mailto:contatopedromarketinglab@gmail.com"><svg width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg>contatopedromarketinglab@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/pedrosilva-sistemas</a></li>
-            <li><a href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>github.com/Pedro-Osaka</a></li>
-          </ul>
+    <!-- CONTATO ---------------------------------------------------------- -->
+    <section id="contato" class="section contact-section" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-main">
+            <p class="eyebrow"><span>09</span>Contato</p>
+            <h2 id="contato-title">Vamos conversar?</h2>
+            <p class="section-lead">Aberto a oportunidades de estágio e emprego em suporte técnico, infraestrutura e redes, na região Sul Fluminense ou remotas.</p>
+            <div class="contact-cards">
+              <a class="contact-card" href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                <span><strong>LinkedIn</strong><span class="mono">linkedin.com/in/pedrosilva-sistemas</span></span>
+                <svg class="cc-arrow" width="18" height="18" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+              <div class="contact-card contact-card--mail">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg>
+                <a href="mailto:contatopedromarketinglab@gmail.com"><strong>E-mail</strong><span class="mono">contatopedromarketinglab@gmail.com</span></a>
+                <button type="button" class="copy-btn" data-copy="contatopedromarketinglab@gmail.com" aria-label="Copiar endereço de e-mail"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copiar</span></button>
+              </div>
+              <a class="contact-card" href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-github"/></svg>
+                <span><strong>GitHub</strong><span class="mono">github.com/Pedro-Osaka</span></span>
+                <svg class="cc-arrow" width="18" height="18" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <p class="small muted"><a href="assets/curriculo-pedro-henrique.pdf" download>Baixar o currículo em PDF</a> · sem telefone, por privacidade.</p>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Escrever uma mensagem</h3>
+            <p class="muted small">O formulário abre o seu aplicativo de e-mail com a mensagem pronta. Nada é armazenado neste site.</p>
+            <label for="contact-name">Nome</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            <label for="contact-subject">Assunto</label>
+            <input type="text" id="contact-subject" name="subject" placeholder="Ex.: Vaga de estágio em suporte">
+            <label for="contact-message">Mensagem</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <button type="submit" class="btn btn-primary">Abrir no e-mail <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="form-feedback small" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form class="card contact-form" id="contact-form" novalidate>
-          <h3>Escrever uma mensagem</h3>
-          <p class="muted small">O formulário abre o seu aplicativo de e-mail com a mensagem pronta. Nada é armazenado neste site.</p>
-          <label for="contact-name">Nome</label>
-          <input type="text" id="contact-name" name="name" autocomplete="name" required>
-          <label for="contact-subject">Assunto</label>
-          <input type="text" id="contact-subject" name="subject" placeholder="Ex.: Vaga de estágio em suporte">
-          <label for="contact-message">Mensagem</label>
-          <textarea id="contact-message" name="message" rows="5" required></textarea>
-          <button type="submit" class="btn btn-primary">Abrir no e-mail</button>
-          <p class="form-feedback small" id="form-feedback" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -264,11 +372,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span class="current-year">2026</span> Pedro Henrique da Silva Pereira</span>
-      <span class="mono small">HTML, CSS e JavaScript · hospedado no GitHub Pages</span>
+      <span class="mono small">HTML, CSS e JavaScript · cena 3D em canvas, sem bibliotecas · GitHub Pages</span>
+      <a class="small" href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/scene3d.js" defer></script>
 </body>
 </html>

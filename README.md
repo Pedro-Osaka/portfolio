@@ -14,7 +14,11 @@ Um portfólio de TI costuma misturar o que foi feito com o que foi só estudado,
 
 ## Funcionalidades
 
-- Seções de experiência, projetos (em destaque e outros), casos técnicos reais, laboratórios, tecnologias e certificações, todas geradas a partir de um único arquivo de dados.
+- Cena 3D no topo: uma infraestrutura em três camadas (rede, serviços Windows e automação) desenhada em canvas com projeção própria, sem bibliotecas. Responde ao cursor, pausa fora da tela e vira um quadro estático com `prefers-reduced-motion`; sem JavaScript, aparece a topologia em SVG.
+- Seções de experiência, projetos (em destaque e outros), painel de indicadores, casos técnicos reais, laboratórios, Tech Stack com logotipos oficiais e certificações, todas geradas a partir de um único arquivo de dados.
+- Projetos com capa de arquitetura e, quando o repositório publica uma, a captura real da interface (alternável no cartão), número verificável de testes e status declarado.
+- Painel calculado a partir de `data.js` (tempo em TI, status dos projetos, soma dos testes declarados) e um retrato datado da API do GitHub, sem contadores ao vivo.
+- Microinterações discretas: entrada ao rolar, inclinação 3D e luz que segue o cursor nos cartões (só em mouse), barra de progresso e navegação que destaca a seção atual.
 - Cada projeto mostra problema, o que existe, testes e limitações, com link para o repositório e, quando há, para a demo.
 - Temas claro e escuro: segue o sistema e guarda a escolha do visitante.
 - Formulário de contato que abre o e-mail do visitante (`mailto`), sem enviar dados a servidores.
@@ -23,31 +27,32 @@ Um portfólio de TI costuma misturar o que foi feito com o que foi só estudado,
 
 ## Tecnologias
 
-HTML, CSS e JavaScript sem frameworks nem etapa de build · fontes Inter e JetBrains Mono (Google Fonts) · ícones SVG inline · GitHub Pages.
+HTML, CSS e JavaScript sem frameworks nem etapa de build · Canvas 2D (cena 3D) · fontes Inter e JetBrains Mono (Google Fonts) · ícones SVG inline e logotipos oficiais em `assets/icons` (Devicon e Simple Icons, ver `LICENSES.md`) · GitHub Pages.
 
 A identidade visual (cores, tipografia e as capas dos projetos) é a mesma do perfil no GitHub e está documentada em [`Pedro-Osaka/brand`](https://github.com/Pedro-Osaka/Pedro-Osaka/tree/main/brand).
 
 ## Demonstração
 
-<img src="docs/assets/screenshot-inicio.png" alt="Página inicial do portfólio no tema escuro, com nome, cargo, botões de contato e um diagrama de rede" width="100%">
+<img src="docs/assets/screenshot-inicio.png" alt="Página inicial do portfólio no tema escuro, com nome, cargo, botões de contato e a cena 3D da infraestrutura em três camadas" width="100%">
 
-<img src="docs/assets/screenshot-projetos.png" alt="Seção de projetos em destaque, com as capas de Kaizen Tech e Fleet Report Demo" width="100%">
+<img src="docs/assets/screenshot-projetos.png" alt="Seção de projetos em destaque, com os cartões de Kaizen Tech e Laboratório Active Directory" width="100%">
 
 ## Estrutura
 
 ```
 index.html            página principal (marcação das seções)
 js/data.js            todo o conteúdo: experiência, projetos, casos, labs, tecnologias, certificações
-js/script.js          renderização a partir de data.js, tema, menu mobile e formulário (mailto)
+js/script.js          renderização a partir de data.js, painel, tema, menu, microinterações e formulário (mailto)
+js/scene3d.js         cena 3D do topo (canvas, sem dependências)
 css/style.css         estilos e tokens de design (tema claro e escuro)
 labs/                 páginas dos laboratórios
 blog/                 notas de estudo não listadas (noindex), mantidas com aviso de uso de IA
-assets/               currículo público (sem telefone), foto, favicon, capas e imagem de compartilhamento
+assets/               currículo público (sem telefone), foto, favicon, capas, capturas reais (images/shots), logotipos (icons) e imagem de compartilhamento
 _source/              fontes do currículo e da imagem Open Graph (ignorado pelo GitHub Pages)
 docs/assets/          imagens deste README
 ```
 
-Para atualizar o conteúdo, edite apenas `js/data.js`. Um projeto com `featured: true` e `cover` aparece no grupo "Em destaque"; se o número de destaques for ímpar, o último ocupa a linha inteira.
+Para atualizar o conteúdo, edite apenas `js/data.js`. Os números do GitHub no painel ficam em `GITHUB_SNAPSHOT`: atualize os valores e a data juntos, a partir do bloco de estatísticas do perfil. Um projeto com `featured: true` e `cover` aparece no grupo principal; com `shot`, ganha a alternância para a captura real.
 
 ## Como executar
 
@@ -74,7 +79,8 @@ As capas dos projetos vêm do gerador em [`Pedro-Osaka/brand`](https://github.co
 
 Não há suíte automatizada neste repositório. A cada publicação, faço verificações com Playwright (Chromium), registradas nos commits:
 
-- larguras de 375, 1024, 1280 e 1440 px, nos temas claro e escuro;
+- larguras de 375, 768, 1024 e 1440 px, nos temas claro e escuro;
+- cena 3D: quadro único com movimento reduzido, pausa fora da tela, alternativa em SVG sem JavaScript;
 - nenhum erro ou aviso no console e nenhuma rolagem horizontal;
 - todas as imagens carregadas e todos os links internos e externos respondendo;
 - menu mobile, alternância de tema e formulário `mailto`;

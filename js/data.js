@@ -105,12 +105,19 @@ const EXPERIENCE_DATA = [
 ];
 
 /* 4. PROJETOS ----------------------------------------------------------------
-   status: "Funcional" | "WIP" | "Concluído" | "Interno" | "Especificação"
+   status: "Funcional" | "WIP" | "Concluído" | "Publicado" | "Em documentação" | "Interno" | "Especificação"
+   code: sigla exibida no cartão · metric: número verificável do README do projeto
+   shot: captura real publicada no repositório do projeto (nunca simulada)
+   testCount: testes/verificações automatizadas declarados no README (soma no Painel)
    repo: URL do repositório público ou null enquanto não for publicado.
    featured: aparece no grupo "Em destaque", com a capa (cover) do repositório. */
 const PROJECTS_DATA = [
   {
     id: "kaizen-tech",
+    testCount: 14,
+    code: "KZN",
+    metric: { value: "14", label: "testes automatizados" },
+    shot: { src: "assets/images/shots/kaizen-tech.webp", w: 760, h: 980, alt: "Janela do Kaizen Tech com o campo Cliente, o painel de informações do sistema, os botões de manutenção e o log", caption: "Captura real · sem privilégios de administrador e sem executar ações (13/11/2026)" },
     featured: true,
     cover: "assets/images/covers/kaizen-tech.png",
     title: "Kaizen Tech",
@@ -132,6 +139,8 @@ const PROJECTS_DATA = [
   },
   {
     id: "lab-active-directory",
+    code: "LAB",
+    metric: { value: "10", label: "etapas no checklist · evidências em coleta" },
     featured: true,
     cover: "assets/images/covers/lab-active-directory.png",
     title: "Laboratório Active Directory",
@@ -153,6 +162,10 @@ const PROJECTS_DATA = [
   },
   {
     id: "fleet-report-demo",
+    testCount: 20,
+    code: "FLT",
+    metric: { value: "20", label: "testes pytest" },
+    shot: { src: "assets/images/shots/fleet-report-demo.webp", w: 1100, h: 900, alt: "Relatório diário do Fleet Report Demo com indicadores, ranking por veículo e ocorrências por hora", caption: "Captura real do relatório diário · dados fictícios" },
     featured: true,
     cover: "assets/images/covers/fleet-report-demo.png",
     title: "Fleet Report Demo",
@@ -174,7 +187,36 @@ const PROJECTS_DATA = [
     note: "Escrita do zero, sem código, regras ou dados de empresa."
   },
   {
+    id: "inclusao-360",
+    testCount: 27,
+    code: "I360",
+    metric: { value: "27/27", label: "verificações de interface" },
+    shot: { src: "assets/images/shots/inclusao-360.webp", w: 1280, h: 800, alt: "Página inicial do Inclusão 360° com o título e um painel para ajustar o texto", caption: "Captura real da página inicial publicada" },
+    featured: true,
+    cover: "assets/images/covers/inclusao-360.png",
+    title: "Inclusão 360°",
+    kind: "Acadêmico · Acessibilidade web",
+    status: "Concluído",
+    summary: "Site demonstrativo de acessibilidade digital: o visitante experimenta recursos e corrige um portal com problemas de acessibilidade.",
+    problem: "Explicar acessibilidade digital de forma prática para quem nunca usou tecnologias assistivas.",
+    built: [
+      "Ajustes de tamanho de texto, contraste, leitura simples e redução de distrações.",
+      "Leitura em voz alta (Web Speech API) e integração com o VLibras.",
+      "Desafio interativo de correção de um portal fictício e apresentação guiada em quatro etapas."
+    ],
+    tests: "27 verificações de interface em Chromium, incluindo ausência de rolagem horizontal de 320 a 1440 px.",
+    limits: "Não é uma auditoria WCAG; faltam testes com leitores de tela e com pessoas com deficiência.",
+    tech: ["HTML", "CSS", "JavaScript", "Web Speech API", "VLibras"],
+    repo: "https://github.com/Pedro-Osaka/inclusao-360",
+    demo: "https://pedro-osaka.github.io/inclusao-360/",
+    note: "Projeto individual."
+  },
+  {
     id: "campus-ai",
+    testCount: 663,
+    code: "CAI",
+    metric: { value: "566 + 97", label: "testes (Python + extensão)" },
+    shot: { src: "assets/images/shots/campus-ai.webp", w: 1280, h: 809, alt: "Tela Visão geral do Campus AI com indicadores, próximos prazos e estado das integrações, em modo demonstração", caption: "Captura real em modo Demonstração · dados fictícios gerados pelo app" },
     featured: true,
     cover: "assets/images/covers/campus-ai.png",
     title: "Campus AI",
@@ -195,25 +237,26 @@ const PROJECTS_DATA = [
     repo: "https://github.com/Pedro-Osaka/campus-ai"
   },
   {
-    id: "inclusao-360",
+    id: "portfolio",
     featured: true,
-    cover: "assets/images/covers/inclusao-360.png",
-    title: "Inclusão 360°",
-    kind: "Acadêmico · Acessibilidade web",
-    status: "Concluído",
-    summary: "Site demonstrativo de acessibilidade digital: o visitante experimenta recursos e corrige um portal com problemas de acessibilidade.",
-    problem: "Explicar acessibilidade digital de forma prática para quem nunca usou tecnologias assistivas.",
+    cover: "assets/images/covers/portfolio.png",
+    code: "PRT",
+    title: "Portfólio",
+    kind: "Web · Este site",
+    status: "Publicado",
+    metric: { value: "4", label: "larguras verificadas por publicação" },
+    summary: "Este site: experiência, projetos, casos técnicos e laboratórios, com o status declarado em cada item e todo o conteúdo vindo de um único arquivo de dados.",
+    problem: "Portfólios de TI costumam misturar o que foi feito com o que foi só estudado, com barras de nível e contadores sem comprovação.",
     built: [
-      "Ajustes de tamanho de texto, contraste, leitura simples e redução de distrações.",
-      "Leitura em voz alta (Web Speech API) e integração com o VLibras.",
-      "Desafio interativo de correção de um portal fictício e apresentação guiada em quatro etapas."
+      "HTML, CSS e JavaScript sem frameworks nem etapa de build, publicado no GitHub Pages.",
+      "Cena 3D da topologia no topo, desenhada em canvas sem bibliotecas, com versão estática para movimento reduzido.",
+      "Temas claro e escuro, navegação por teclado e metadados de SEO (Open Graph, Schema.org, sitemap)."
     ],
-    tests: "27 verificações de interface em Chromium, incluindo ausência de rolagem horizontal de 320 a 1440 px.",
-    limits: "Não é uma auditoria WCAG; faltam testes com leitores de tela e com pessoas com deficiência.",
-    tech: ["HTML", "CSS", "JavaScript", "Web Speech API", "VLibras"],
-    repo: "https://github.com/Pedro-Osaka/inclusao-360",
-    demo: "https://pedro-osaka.github.io/inclusao-360/",
-    note: "Projeto individual."
+    tests: "Verificações com Playwright (Chromium) a cada publicação: 375, 768, 1024 e 1440 px, temas claro e escuro, console sem erros, sem rolagem horizontal e links respondendo.",
+    limits: "Sem suíte automatizada no repositório; o conteúdo depende de JavaScript para ser renderizado.",
+    tech: ["HTML", "CSS", "JavaScript", "Canvas 2D", "GitHub Pages"],
+    repo: "https://github.com/Pedro-Osaka/portfolio",
+    demo: "https://pedro-osaka.github.io/portfolio/"
   },
   {
     id: "tm-telemetria",
@@ -340,5 +383,91 @@ const CERTIFICATIONS_DATA = [
     issuer: "Cisco Networking Academy",
     detail: "",
     verifyUrl: null
+  }
+];
+
+/* 8. TECH STACK (painel de ícones) ----------------------------------------------
+   Mesmo critério de DATA["stack"] em Pedro-Osaka/brand/components.py.
+   icon: arquivo em assets/icons (logotipo oficial) · mono: sigla quando não há
+   logotipo oficial (nunca um logotipo inventado) · glyph: ícone de linha.        */
+const STACK_LEVELS = {
+  prof:   { label: "Uso profissional",     short: "profissional" },
+  proj:   { label: "Projetos próprios",    short: "projetos" },
+  fund:   { label: "Fundamentos · curso",  short: "fundamentos" },
+  estudo: { label: "Em estudo",            short: "em estudo" }
+};
+
+const STACK_DATA = [
+  { id: "infra", title: "Suporte e infraestrutura Windows", path: "infra/windows", items: [
+    { name: "Windows",          icon: "windows11",  level: "prof" },
+    { name: "Windows Server",   icon: "windows8",   level: "prof" },
+    { name: "Active Directory", mono: "AD",         level: "prof" },
+    { name: "Group Policy",     mono: "GPO",        level: "prof" },
+    { name: "Hardware",         glyph: "cpu",       level: "prof" },
+    { name: "Suporte N1",       glyph: "headset",   level: "prof" }
+  ]},
+  { id: "redes", title: "Redes", path: "infra/redes", items: [
+    { name: "TCP/IP",     mono: "IP",   level: "prof" },
+    { name: "DNS",        mono: "DNS",  level: "prof" },
+    { name: "DHCP",       mono: "DHCP", level: "prof" },
+    { name: "Wi-Fi",      glyph: "wifi", level: "prof" },
+    { name: "Cabeamento", mono: "RJ45", level: "prof" },
+    { name: "Cisco",      icon: "cisco", level: "fund", note: "Fundamentos de Redes (curso)" }
+  ]},
+  { id: "dev", title: "Automação e sistemas", path: "dev/automacao", items: [
+    { name: "Python",     icon: "python",     level: "proj" },
+    { name: "PowerShell", icon: "powershell", level: "estudo" },
+    { name: "FastAPI",    icon: "fastapi",    level: "proj" },
+    { name: "SQLite",     icon: "sqlite",     level: "proj" },
+    { name: "JavaScript", icon: "javascript", level: "proj" },
+    { name: "TypeScript", icon: "typescript", level: "proj" },
+    { name: "HTML",       icon: "html5",      level: "proj" },
+    { name: "CSS",        icon: "css3",       level: "proj" },
+    { name: "PySide6",    icon: "qt",         level: "proj" },
+    { name: "Playwright", icon: "playwright", level: "proj" },
+    { name: "pytest",     icon: "pytest",     level: "proj" }
+  ]},
+  { id: "cloud", title: "Cloud e segurança", path: "cloud/sec", items: [
+    { name: "AWS",       icon: "aws",      level: "fund" },
+    { name: "Segurança", glyph: "shield",  level: "fund" },
+    { name: "Azure",     icon: "azure",    level: "estudo" }
+  ]},
+  { id: "tools", title: "Ferramentas", path: "tools", items: [
+    { name: "Git",        icon: "git",        level: "proj" },
+    { name: "GitHub",     icon: "github",     level: "proj" },
+    { name: "VirtualBox", icon: "virtualbox", level: "proj" }
+  ]}
+];
+
+/* 9. PAINEL ----------------------------------------------------------------------
+   Retrato estático da API do GitHub, copiado do bloco <!-- stats --> do perfil
+   (gerado por brand/stats.py). Atualize os números e a data juntos.
+   Os demais indicadores do painel são calculados a partir deste arquivo.        */
+const GITHUB_SNAPSHOT = {
+  date: "23 nov 2026",
+  source: "https://github.com/Pedro-Osaka",
+  publicRepos: 6,
+  commits: 58,
+  contributions12m: 17,
+  activeDays12m: 4,
+  since: "dez/2024",
+  languages: [
+    { name: "CSS", repos: 4 },
+    { name: "HTML", repos: 4 },
+    { name: "JavaScript", repos: 4 },
+    { name: "Python", repos: 3 },
+    { name: "PowerShell", repos: 2 }
+  ]
+};
+
+/* Início em TI, para o painel calcular o tempo de experiência. */
+const CAREER_START = { year: 2025, month: 2, label: "fev/2025" };
+
+/* 10. FORMAÇÃO ------------------------------------------------------------------ */
+const EDUCATION_DATA = [
+  {
+    title: "Bacharelado em Sistemas de Informação",
+    org: "Faculdade Dom Bosco (AEDB) · Resende, RJ",
+    period: "4º período · em andamento"
   }
 ];
