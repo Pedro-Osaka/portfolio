@@ -923,6 +923,7 @@ a.contact-card:hover, .contact-card--mail:hover { border-color: var(--accent-str
   border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .74rem; font-weight: 600; text-decoration: none;
 }
 .lang-switch:hover { border-color: var(--accent-strong); background: var(--accent-soft); }
+@media (max-width: 520px) { .page-resumo .header-actions .btn { display: none; } }
 @media print {
   .page-resumo .site-header, .page-resumo .actions { display: none !important; }
   .page-resumo .card { border: 1px solid #ccc; }
