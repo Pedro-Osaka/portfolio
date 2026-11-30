@@ -1,11 +1,11 @@
 /* Gerado por tools/github_stats.py a partir da API do GitHub. Não edite à mão:
    a GitHub Action .github/workflows/github-stats.yml regrava este arquivo. */
 const GITHUB_SNAPSHOT = {
-  "date": "23 nov 2026",
-  "dateISO": "2026-11-23",
+  "date": "30 nov 2026",
+  "dateISO": "2026-11-30",
   "source": "https://github.com/Pedro-Osaka",
   "publicRepos": 6,
-  "commits": 58,
+  "commits": 65,
   "contributions12m": 17,
   "activeDays12m": 4,
   "since": "dez/2024",
