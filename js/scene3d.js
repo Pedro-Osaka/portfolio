@@ -137,11 +137,12 @@
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     const x1 = x * cyw - z * syw;
     const z1 = x * syw + z * cyw;
-    const y1 = y * cp - z1 * sp;
-    const z2 = y * sp + z1 * cp;
+    // câmera acima da cena olhando para baixo: o que é mais alto (y) fica mais perto
+    const y1 = y * cp + z1 * sp;
+    const z2 = -y * sp + z1 * cp;
     const zc = z2 + cam.dist;
     const f = scale / zc;
-    return { x: cx + x1 * f, y: cy - y1 * f, z: zc, f };
+    return { x: cx + x1 * f, y: cy - y1 * f, z: zc, f, cx: x1, cy: y1 };
   };
   const layerY = (i) => LAYERS[i].y * spread * (1 + view.explode * .6);
 
@@ -173,7 +174,7 @@
       fitPts.forEach(p => { const q = proj3(...p); minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x); minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y); });
     }
     cam.yaw = keepYaw;
-    const padX = 14, padTop = 12, padBottom = 52; // espaço para os botões de vista
+    const padX = 14, padTop = 28, padBottom = 52; // espaço para os botões de vista
     scale = Math.min((W - padX * 2) / (maxX - minX), (Hh - padTop - padBottom) / (maxY - minY));
     cx = W / 2 - ((minX + maxX) / 2) * scale;
     cy = padTop + (Hh - padTop - padBottom) / 2 - ((minY + maxY) / 2) * scale;
@@ -273,6 +274,14 @@
     { i: [0, 4, 7, 3], n: [-1, 0, 0] }, { i: [1, 2, 6, 5], n: [1, 0, 0] }
   ];
   const lift = (n) => (n.lift || 0);
+  // Face visível quando a normal aponta para a câmera (em coordenadas de câmera)
+  const faceVisible = (n, nrm, y0) => {
+    const c = proj3(n.x + nrm[0] * n.w / 2, y0 + n.h / 2 + nrm[1] * n.h / 2, n.z + nrm[2] * n.d / 2);
+    const cyw = Math.cos(cam.yaw), syw = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const nx1 = nrm[0] * cyw - nrm[2] * syw, nz1 = nrm[0] * syw + nrm[2] * cyw;
+    const ny1 = nrm[1] * cp + nz1 * sp, nz2 = -nrm[1] * sp + nz1 * cp;
+    return c.cx * nx1 + c.cy * ny1 + c.z * nz2 < 0;
+  };
 
   const drawNode = (n) => {
     const y0 = layerY(n.layer) + lift(n), y1 = y0 + n.h;
@@ -290,8 +299,7 @@
     }
     FACES.forEach(f => {
       const pts = f.i.map(k => v[k]);
-      const area = (pts[1].x - pts[0].x) * (pts[2].y - pts[0].y) - (pts[2].x - pts[0].x) * (pts[1].y - pts[0].y);
-      if (area >= 0) return;
+      if (!faceVisible(n, f.n, y0)) return;
       const lam = Math.max(0, f.n[0] * LIGHT[0] + f.n[1] * LIGHT[1] + f.n[2] * LIGHT[2]);
       poly(pts);
       if (n.ghost) {
