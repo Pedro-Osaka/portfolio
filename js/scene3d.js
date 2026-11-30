@@ -14,7 +14,9 @@
    correm pelas ligações são ilustrativos, não tráfego real.
 
    Interação
-   - Arrastar (mouse ou toque) gira a cena, com inércia; parado, gira sozinha.
+   - Arrastar na horizontal gira, na vertical inclina até a vista de cima;
+     solto, segue com inércia; parado, gira sozinho. Duplo clique reinicia.
+   - Botões: Perspectiva, De cima e Separar camadas (afasta as placas).
    - Passar o mouse destaca o elemento e mostra o destino; clicar abre.
    - Teclado: a lista .scene-nav (visível ao receber foco) faz o mesmo.
 
@@ -122,7 +124,9 @@
   /* ------------------------------------------------------------- câmera */
   const BASE_YAW = -0.55, BASE_PITCH = 0.42;
   const cam = { yaw: BASE_YAW, pitch: BASE_PITCH, dist: 6.2 };
-  const view = { auto: 0, dragYaw: 0, dragPitch: 0, velYaw: 0, parYaw: 0, parPitch: 0, tParYaw: 0, tParPitch: 0 };
+  const PITCH_MIN = .12, PITCH_MAX = 1.42; // 1.42 rad ≈ vista quase de cima
+  const view = { auto: 0, dragYaw: 0, dragPitch: 0, velYaw: 0, parYaw: 0, parPitch: 0, tParYaw: 0, tParPitch: 0,
+    goalPitch: null, goalYaw: null, explode: 0, goalExplode: 0 };
   let W = 0, Hh = 0, dpr = 1, scale = 1, cx = 0, cy = 0;
   let spread = 1, fade = 1;
   let hover = null;          // nó sob o cursor ou com foco do teclado
@@ -139,7 +143,7 @@
     const f = scale / zc;
     return { x: cx + x1 * f, y: cy - y1 * f, z: zc, f };
   };
-  const layerY = (i) => LAYERS[i].y * spread;
+  const layerY = (i) => LAYERS[i].y * spread * (1 + view.explode * .6);
 
   /* --------------------------------------------------------- utilidades */
   const rgba = (rgb, a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
@@ -150,24 +154,29 @@
 
   /* -------------------------------------------------- enquadramento */
   // Amostra vários ângulos e ajusta escala e centro para nada sair do quadro.
-  const fit = () => {
-    const keep = { yaw: cam.yaw, pitch: cam.pitch }, keepScale = scale, keepSpread = spread;
-    scale = 1; cx = 0; cy = 0; spread = 1;
+  /* Para a inclinação e a abertura atuais, amostra todos os giros e ajusta
+     escala e centro para nada sair do quadro. Recalculado só quando mudam. */
+  let fitKey = "";
+  const fitPts = [];
+  const fit = (force) => {
+    const key = `${W}x${Hh}|${cam.pitch.toFixed(3)}|${spread.toFixed(3)}|${view.explode.toFixed(3)}`;
+    if (!force && key === fitKey) return;
+    fitKey = key;
+    const keepYaw = cam.yaw;
+    scale = 1; cx = 0; cy = 0;
+    fitPts.length = 0;
+    LAYERS.forEach((_, li) => { [[-H, -H], [H, -H], [H, H], [-H, H]].forEach(([x, z]) => fitPts.push([x, layerY(li), z])); });
+    NODES.forEach(n => fitPts.push([n.x, layerY(n.layer) + n.h + .3, n.z])); // inclui rótulos
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    const pts = [];
-    LAYERS.forEach((_, li) => { [[-H, -H], [H, -H], [H, H], [-H, H]].forEach(([x, z]) => pts.push([x, layerY(li), z])); });
-    NODES.forEach(n => pts.push([n.x, layerY(n.layer) + n.h + .32, n.z])); // inclui rótulos
     for (let a = 0; a < 24; a++) {
-      for (const pitch of [BASE_PITCH - .16, BASE_PITCH + .2]) {
-        cam.yaw = (a / 24) * Math.PI * 2; cam.pitch = pitch;
-        pts.forEach(p => { const q = proj3(...p); minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x); minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y); });
-      }
+      cam.yaw = (a / 24) * Math.PI * 2;
+      fitPts.forEach(p => { const q = proj3(...p); minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x); minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y); });
     }
-    cam.yaw = keep.yaw; cam.pitch = keep.pitch; spread = keepSpread; void keepScale;
-    const padX = 14, padY = 12;
-    scale = Math.min((W - padX * 2) / (maxX - minX), (Hh - padY * 2) / (maxY - minY));
+    cam.yaw = keepYaw;
+    const padX = 14, padTop = 12, padBottom = 52; // espaço para os botões de vista
+    scale = Math.min((W - padX * 2) / (maxX - minX), (Hh - padTop - padBottom) / (maxY - minY));
     cx = W / 2 - ((minX + maxX) / 2) * scale;
-    cy = Hh / 2 - ((minY + maxY) / 2) * scale;
+    cy = padTop + (Hh - padTop - padBottom) / 2 - ((minY + maxY) / 2) * scale;
   };
 
   /* ----------------------------------------------------------- desenho */
@@ -210,8 +219,11 @@
       ctx.font = `500 ${size}px ${MONO}`;
       const tw = ctx.measureText(LAYERS[li].name).width;
       const x = Math.max(4, Math.min(W - tw - 10, lp.x - 2));
-      ctx.fillStyle = C.labelBg; ctx.fillRect(x, lp.y + 5, tw + 8, size * 1.6);
-      ctx.fillStyle = C.muted; ctx.fillText(LAYERS[li].name, x + 4, lp.y + 7);
+      let y = lp.y + 5; const h = size * 1.6;
+      let k = 0; while (k < 4 && overlaps({ x0: x, x1: x + tw + 8, y0: y, y1: y + h })) { y += h + 3; k++; }
+      placed.push({ x0: x, x1: x + tw + 8, y0: y, y1: y + h });
+      ctx.fillStyle = C.labelBg; ctx.fillRect(x, y, tw + 8, h);
+      ctx.fillStyle = C.muted; ctx.fillText(LAYERS[li].name, x + 4, y + 2);
     });
     ctx.restore();
   };
@@ -315,15 +327,29 @@
     ctx.restore();
   };
 
+  const placed = [];
+  const overlaps = (r) => placed.some(q => r.x0 < q.x1 + 2 && r.x1 > q.x0 - 2 && r.y0 < q.y1 + 2 && r.y1 > q.y0 - 2);
   const drawLabel = (n) => {
-    const p = proj3(n.x, layerY(n.layer) + lift(n) + n.h + .08, n.z);
+    // tela estreita vista de cima: só os rótulos dos projetos e do AD DS (os demais aparecem ao tocar/passar)
+    if (W < 520 && cam.pitch > .95 && n.layer !== 2 && !n.primary && hover !== n) return;
+    const p0 = proj3(n.x, layerY(n.layer) + lift(n) + n.h + .08, n.z);
+    const p = { ...p0 };
     const hot = hover === n;
     const size = Math.max(8.5, Math.min(11.5, Math.round(10 * p.f / 128 * 10) / 10)) * (hot ? 1.12 : 1);
     ctx.save(); ctx.globalAlpha = fade;
     ctx.font = `${n.primary || hot || n.layer === 2 ? 600 : 500} ${size}px ${MONO}`;
     const tw = ctx.measureText(n.label).width;
     const padX = size * .55, h = size * 1.7;
-    const x = p.x - tw / 2 - padX, y = p.y - h - 4;
+    const x = p.x - tw / 2 - padX;
+    let y = p.y - h - 4;
+    // afasta rótulos sobrepostos (o mais próximo da câmera é posicionado primeiro)
+    let tries = 0;
+    while (tries < 5 && overlaps({ x0: x, x1: x + tw + padX * 2, y0: y, y1: y + h })) { y -= h + 3; tries++; }
+    placed.push({ x0: x, x1: x + tw + padX * 2, y0: y, y1: y + h });
+    if (tries) { // fio guia até o nó
+      ctx.strokeStyle = hot ? C.cyan : C.edge; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y - 2); ctx.lineTo(p0.x, y + h); ctx.stroke();
+    }
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(x, y, tw + padX * 2, h, 4); else ctx.rect(x, y, tw + padX * 2, h);
     ctx.fillStyle = hot ? (C.dark ? "rgba(23,58,68,.95)" : "rgba(222,240,244,.98)") : C.labelBg; ctx.fill();
@@ -337,6 +363,7 @@
   };
 
   const render = () => {
+    fit();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, Hh);
     hits.length = 0;
@@ -351,7 +378,10 @@
       drawLinks(same); drawPackets(same);
       NODES.filter(n => n.layer === li).sort((a, b) => depth(b) - depth(a)).forEach(drawNode);
     }
-    NODES.slice().sort((a, b) => depth(b) - depth(a)).forEach(drawLabel);
+    placed.length = 0;
+    const order = NODES.slice().sort((a, b) => depth(a) - depth(b));
+    if (hover) order.splice(0, 0, ...order.splice(order.indexOf(hover), 1));
+    order.forEach(drawLabel);
     drawLayerTags();
     positionTip();
   };
@@ -405,7 +435,7 @@
     W = Math.max(1, r.width); Hh = Math.max(1, r.height);
     dpr = Math.min(window.devicePixelRatio || 1, W < 600 ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(Hh * dpr);
-    fit();
+    fit(true);
   };
 
   /* --------------------------------------------------------- animação */
@@ -426,7 +456,13 @@
     view.parYaw += (view.tParYaw - view.parYaw) * a;
     view.parPitch += (view.tParPitch - view.parPitch) * a;
     cam.yaw = BASE_YAW + view.auto + view.dragYaw + view.parYaw;
-    cam.pitch = Math.max(.18, Math.min(.82, BASE_PITCH + view.dragPitch + view.parPitch));
+    const g = reduceMotion.matches ? 1 : Math.min(1, dt * 4.5);
+    if (view.goalPitch !== null) { view.dragPitch += (view.goalPitch - view.dragPitch) * g; if (Math.abs(view.goalPitch - view.dragPitch) < .002) view.goalPitch = null; }
+    if (view.goalYaw !== null) { view.dragYaw += (view.goalYaw - view.dragYaw) * g; if (Math.abs(view.goalYaw - view.dragYaw) < .002) view.goalYaw = null; }
+    view.explode += (view.goalExplode - view.explode) * g;
+    if (Math.abs(view.goalExplode - view.explode) < .002) view.explode = view.goalExplode;
+    cam.pitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, BASE_PITCH + view.dragPitch + view.parPitch));
+    cam.yaw = BASE_YAW + view.auto + view.dragYaw + view.parYaw;
     if (!reduceMotion.matches) packets.forEach(pk => { pk.t = (pk.t + pk.speed * dt) % 1; });
   };
   const tick = (now) => {
@@ -481,7 +517,8 @@
       if (moved > 4) {
         if (e.pointerType !== "mouse" && Math.abs(e.clientY - downY) > Math.abs(e.clientX - downX) * 1.2 && moved < 24) return; // deixa rolar a página no toque
         view.dragYaw += dx * .0085;
-        view.dragPitch = Math.max(-.24, Math.min(.4, view.dragPitch + dy * .004));
+        view.dragPitch = Math.max(PITCH_MIN - BASE_PITCH, Math.min(PITCH_MAX - BASE_PITCH, view.dragPitch + dy * .0075));
+        view.goalPitch = view.goalYaw = null; syncButtons();
         view.velYaw = dx * .0085 / Math.max(.008, (t - lastT) / 1000);
         lastInteract = t;
         setHover(null);
@@ -515,8 +552,37 @@
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || reduceMotion.matches || dragging) return;
     view.tParYaw = (e.clientX / window.innerWidth - .5) * .35;
-    view.tParPitch = Math.max(-.08, Math.min(.1, (e.clientY / window.innerHeight - .5) * .2));
+    view.tParPitch = view.dragPitch > .5 ? 0 : Math.max(-.08, Math.min(.1, (e.clientY / window.innerHeight - .5) * .2));
   }, { passive: true });
+
+  // controles de vista
+  const controls = document.createElement("div");
+  controls.className = "scene-controls";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "Vista do mapa 3D");
+  controls.innerHTML = `
+    <button type="button" data-view="persp" aria-pressed="true">Perspectiva</button>
+    <button type="button" data-view="top" aria-pressed="false">De cima</button>
+    <button type="button" data-view="explode" aria-pressed="false">Separar camadas</button>`;
+  wrap.appendChild(controls);
+  const TOP = PITCH_MAX - BASE_PITCH - .02;
+  function syncButtons() {
+    const pitchGoal = view.goalPitch !== null ? view.goalPitch : view.dragPitch;
+    const isTop = pitchGoal > TOP - .12;
+    const isPersp = Math.abs(pitchGoal) < .06;
+    controls.querySelector('[data-view="top"]').setAttribute("aria-pressed", String(isTop));
+    controls.querySelector('[data-view="persp"]').setAttribute("aria-pressed", String(isPersp));
+    controls.querySelector('[data-view="explode"]').setAttribute("aria-pressed", String(view.goalExplode === 1));
+  }
+  const setView = (v) => {
+    lastInteract = performance.now(); view.velYaw = 0;
+    if (v === "persp") { view.goalPitch = 0; }
+    if (v === "top") { view.goalPitch = TOP; view.tParPitch = 0; }
+    if (v === "explode") view.goalExplode = view.goalExplode ? 0 : 1;
+    syncButtons(); start(); requestRender();
+  };
+  controls.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  canvas.addEventListener("dblclick", () => { view.goalExplode = 0; setView("persp"); });
 
   // lista para teclado e leitores de tela
   const nav = document.createElement("ul");

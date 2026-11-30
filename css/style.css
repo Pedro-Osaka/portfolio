@@ -376,7 +376,8 @@ ul, ol { margin: 0; padding-left: 1.2em; }
 .viewport-bar .dots { display: inline-flex; gap: 6px; }
 .viewport-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
 .viewport-bar .dots i:first-child { background: var(--petrol); }
-.viewport-hint { margin-left: auto; color: var(--text-dim); }
+.viewport-hint { margin-left: auto; color: var(--text-dim); text-align: right; }
+@media (max-width: 480px) { .viewport-hint { display: none; } }
 .scene-wrap { position: relative; aspect-ratio: 1 / 1; }
 #infra-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s var(--ease); }
 .has-3d #infra-scene { opacity: 1; }
@@ -384,6 +385,20 @@ ul, ol { margin: 0; padding-left: 1.2em; }
 @media (max-width: 1023px) { .scene-wrap { aspect-ratio: 4 / 3.4; max-height: 620px; margin: 0 auto; } }
 .lg.lg-led { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--ok); }
 .lg.lg-led-wip { background: var(--wip); }
+
+/* Controles de vista do mapa 3D */
+.scene-controls {
+  position: absolute; right: 10px; bottom: 10px; z-index: 3; display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.scene-controls button {
+  font: 500 .68rem/1 var(--font-mono); color: var(--text-muted); background: transparent; border: 0; border-radius: 7px;
+  padding: 8px 10px; min-height: 32px; cursor: pointer; transition: color .2s, background-color .2s;
+}
+.scene-controls button:hover { color: var(--text); background: var(--accent-soft); }
+.scene-controls button[aria-pressed="true"] { color: #0F1419; background: var(--cyan); }
+@media (max-width: 420px) { .scene-controls button { padding: 8px 7px; font-size: .64rem; } }
 
 /* Dica do mapa 3D */
 .scene-tip {
