@@ -320,12 +320,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* Casos técnicos */
+  const LANG = (document.documentElement.lang || "pt").slice(0, 2);
+  const caseDiagram = (c) => {
+    const d = c.diagram && window.CASE_DIAGRAMS && window.CASE_DIAGRAMS.render(c.diagram, LANG);
+    if (!d) return "";
+    return `
+        <figure class="case-dg" data-state="before">
+          <div class="dg-tabs" role="group" aria-label="${esc(d.label.before)} / ${esc(d.label.after)}">
+            <button type="button" data-dg="before" aria-pressed="true">${esc(d.label.before)}</button>
+            <button type="button" data-dg="after" aria-pressed="false">${esc(d.label.after)}</button>
+          </div>
+          <div class="dg-stage"><div class="dg-pane dg-before">${d.before}</div><div class="dg-pane dg-after" aria-hidden="true">${d.after}</div></div>
+        </figure>`;
+  };
   const casosEl = $("#casos-container");
+  if (casosEl) casosEl.addEventListener("click", (e) => {
+    const b = e.target.closest(".dg-tabs button");
+    if (!b) return;
+    const fig = b.closest(".case-dg");
+    fig.dataset.state = b.dataset.dg;
+    fig.querySelectorAll(".dg-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    fig.querySelector(".dg-before").setAttribute("aria-hidden", String(b.dataset.dg !== "before"));
+    fig.querySelector(".dg-after").setAttribute("aria-hidden", String(b.dataset.dg !== "after"));
+  });
   if (casosEl && has("CASOS_TECNICOS_DATA")) {
     casosEl.innerHTML = CASOS_TECNICOS_DATA.map((c, i) => `
       <article class="card case spot reveal" id="caso-${String(i + 1).padStart(2, "0")}" ${delay(i)}>
         <div class="case-top"><span>CASO-${String(i + 1).padStart(2, "0")}</span><span class="badge badge-ok">resolvido</span></div>
         <h3>${esc(c.title)}</h3>
+        ${caseDiagram(c)}
         <dl>
           <div><dt>Problema</dt><dd>${esc(c.problem)}</dd></div>
           <div><dt>Contexto</dt><dd>${esc(c.context)}</dd></div>

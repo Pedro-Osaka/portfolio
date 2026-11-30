@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pedro-osaka.github.io/portfolio/</loc><lastmod>2026-11-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pedro-osaka.github.io/portfolio/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pedro-osaka.github.io/portfolio/resumo.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://pedro-osaka.github.io/portfolio/labs/lab-001.html</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://pedro-osaka.github.io/portfolio/labs/lab-002.html</loc><lastmod>2026-11-11</lastmod><priority>0.3</priority></url>
   <url><loc>https://pedro-osaka.github.io/portfolio/labs/lab-003.html</loc><lastmod>2026-11-11</lastmod><priority>0.3</priority></url>

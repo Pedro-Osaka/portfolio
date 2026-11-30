@@ -1,14 +1,34 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Imagem de compartilhamento (1200×630). Gerada com Chromium/Edge headless; a cena
+     _source/og-scene.png é um quadro real do mapa 3D do site (canvas.toDataURL). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;width:1200px;height:630px;background:#0F1419;color:#F7F8FA;font-family:Inter,system-ui,sans-serif}
-  .wrap{box-sizing:border-box;height:630px;padding:84px 96px;display:flex;flex-direction:column;justify-content:space-between;border-left:14px solid #2B8A9E}
-  .k{font-family:"JetBrains Mono",monospace;font-size:24px;color:#9AA7B4}
-  h1{font-size:68px;line-height:1.08;margin:0 0 26px;font-weight:700;letter-spacing:-.01em}
-  .h{font-size:34px;color:#5FB6C8;font-weight:500}
-  .f{font-family:"JetBrains Mono",monospace;font-size:24px;color:#9AA7B4;display:flex;gap:40px}
-</style></head><body><div class="wrap">
-  <div class="k">pedro-osaka.github.io/portfolio</div>
-  <div><h1>Pedro Henrique<br>da Silva Pereira</h1><div class="h">Suporte e Infraestrutura de TI | Automação e Sistemas</div></div>
-  <div class="f"><span>Windows · AD · GPO · Redes</span><span>Python · JavaScript</span></div>
-</div></body></html>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0F1419;color:#E8ECF0;font-family:Inter,system-ui,sans-serif}
+  body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(154,167,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,180,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 70% 40%,#000 30%,transparent 80%)}
+  .glow{position:absolute;width:720px;height:720px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(43,138,158,.32),transparent 62%)}
+  .bar{position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(#5FB6C8,#2B8A9E)}
+  .copy{position:absolute;left:84px;top:76px;width:560px}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:20px;font-weight:500;color:#6CC79A;background:rgba(108,199,154,.13);border:1px solid rgba(108,199,154,.3)}
+  .pill i{width:10px;height:10px;border-radius:50%;background:#6CC79A}
+  h1{font-size:76px;line-height:.98;letter-spacing:-.045em;font-weight:800;margin:34px 0 22px}
+  h1 span{display:block;background:linear-gradient(100deg,#9AA7B4,#5FB6C8 140%);-webkit-background-clip:text;color:transparent;font-weight:700}
+  .h{font-size:28px;font-weight:600;line-height:1.3}
+  .h em{font-style:normal;color:#5FB6C8}
+  .h b{color:#5FB6C8;font-weight:400;margin:0 .3em}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;width:560px}
+  .chips span{font-family:"JetBrains Mono",monospace;font-size:17px;color:#C6D0DA;padding:7px 12px;border-radius:9px;border:1px solid rgba(154,167,180,.22);background:rgba(24,32,41,.7)}
+  .chips span:nth-child(-n+3){color:#5FB6C8;border-color:rgba(95,182,200,.4)}
+  .url{position:absolute;left:84px;bottom:52px;font-family:"JetBrains Mono",monospace;font-size:20px;color:#9AA7B4}
+  .url b{color:#6CC79A;font-weight:500}
+  .scene{position:absolute;right:20px;top:40px;width:540px;height:540px;object-fit:contain}
+</style></head><body>
+  <div class="glow"></div><div class="bar"></div>
+  <div class="copy">
+    <span class="pill"><i></i>Aberto a oportunidades</span>
+    <h1>Pedro Henrique<span>da Silva Pereira</span></h1>
+    <div class="h">Suporte e Infraestrutura de TI<br><em>Automação e Sistemas</em></div>
+    <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>Redes</span><span>Python</span></div>
+  </div>
+  <img class="scene" src="og-scene.png" alt="">
+  <div class="url"><b>pedro@infra</b>:~$ open pedro-osaka.github.io/portfolio</div>
+</body></html>

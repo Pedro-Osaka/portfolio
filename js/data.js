@@ -297,10 +297,13 @@ const PROJECTS_DATA = [
 
 /* 5. CASOS TÉCNICOS ------------------------------------------------------------
    Ocorrências reais de suporte, descritas sem nomes, setores identificáveis,
-   endereços ou detalhes internos do ambiente.                                    */
+   endereços ou detalhes internos do ambiente.
+   diagram: esquema "antes e depois" desenhado em script.js (sem IPs, nomes ou
+   números além dos que já estão no texto do caso).                               */
 const CASOS_TECNICOS_DATA = [
   {
     title: "Logon lento causado por GPOs sobrepostas",
+    diagram: "gpo",
     problem: "Usuários de uma OU levavam cerca de 3 minutos para chegar à área de trabalho após o logon.",
     context: "A OU acumulava GPOs criadas por responsáveis diferentes ao longo do tempo, sem revisão de sobreposição nem dos scripts de logon.",
     solution: "Mapeamento das políticas aplicadas com gpresult /h; identificadas duas GPOs com mapeamentos de rede duplicados e um script de logon obsoleto, consolidados em uma única política.",
@@ -309,6 +312,7 @@ const CASOS_TECNICOS_DATA = [
   },
   {
     title: "Conflito de IP após a entrada de novos equipamentos",
+    diagram: "dhcp",
     problem: "Estações passaram a ter falhas de rede intermitentes depois que novos equipamentos foram ligados.",
     context: "O escopo DHCP não previa o crescimento do parque e se sobrepunha a endereços fixados manualmente.",
     solution: "Auditoria do escopo, remoção das sobreposições com reservas estáticas, ampliação da faixa disponível e padronização das reservas por endereço MAC.",
@@ -317,6 +321,7 @@ const CASOS_TECNICOS_DATA = [
   },
   {
     title: "Acesso indevido a uma pasta compartilhada restrita",
+    diagram: "ntfs",
     problem: "Um usuário de outro setor conseguia abrir arquivos de uma pasta compartilhada restrita.",
     context: "As permissões de compartilhamento estavam mais abertas que as NTFS, e um grupo de segurança havia sido adicionado à pasta por engano.",
     solution: "Revisão das permissões de compartilhamento e NTFS, remoção do grupo incorreto e padronização da concessão de acesso por grupos de segurança específicos.",
@@ -440,25 +445,9 @@ const STACK_DATA = [
 ];
 
 /* 9. PAINEL ----------------------------------------------------------------------
-   Retrato estático da API do GitHub, copiado do bloco <!-- stats --> do perfil
-   (gerado por brand/stats.py). Atualize os números e a data juntos.
+   Os números do GitHub ficam em js/github-stats.js, gerado toda segunda-feira
+   por tools/github_stats.py (.github/workflows/github-stats.yml), direto da API.
    Os demais indicadores do painel são calculados a partir deste arquivo.        */
-const GITHUB_SNAPSHOT = {
-  date: "23 nov 2026",
-  source: "https://github.com/Pedro-Osaka",
-  publicRepos: 6,
-  commits: 58,
-  contributions12m: 17,
-  activeDays12m: 4,
-  since: "dez/2024",
-  languages: [
-    { name: "CSS", repos: 4 },
-    { name: "HTML", repos: 4 },
-    { name: "JavaScript", repos: 4 },
-    { name: "Python", repos: 3 },
-    { name: "PowerShell", repos: 2 }
-  ]
-};
 
 /* Início em TI, para o painel calcular o tempo de experiência. */
 const CAREER_START = { year: 2025, month: 2, label: "fev/2025" };
