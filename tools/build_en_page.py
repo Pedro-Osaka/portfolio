@@ -17,6 +17,7 @@ SITE = "https://pedro-osaka.github.io/portfolio/"
 COMMON = [
     ('<html lang="pt-BR">', '<html lang="en" data-base="../">'),
     ("Pular para o conteúdo", "Skip to content"),
+    ('<span class="brand-role">suporte · infra · automação</span>', '<span class="brand-role">support · infra · automation</span>'),
     ('aria-label="Alternar tema claro ou escuro"', 'aria-label="Toggle light or dark theme"'),
     ("Aberto a oportunidades · estágio ou emprego", "Open to opportunities · internship or job"),
 ]

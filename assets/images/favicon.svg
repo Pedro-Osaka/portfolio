@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0F1419"/>
-  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#2B8A9E" stroke-width="2.5"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#F7F8FA">PH</text>
+  <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD0E0"/><stop offset="1" stop-color="#2B8A9E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="#0F1419"/>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#2B8A9E" stroke-opacity=".55" stroke-width="2"/>
+  <line x1="32" y1="21" x2="32" y2="44" stroke="#5FB6C8" stroke-width="2.4"/>
+  <polygon points="11,44 32,35 53,44 32,53" fill="#151C23" stroke="#4E5D6B" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="11,32.5 32,23.5 53,32.5 32,41.5" fill="#173A44" stroke="#2B8A9E" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="11,21 32,12 53,21 32,30" fill="url(#t)" stroke="#AEE6F0" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M21.5 16.5L42.5 25.5M21.5 25.5L42.5 16.5" stroke="#0F1419" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="21" r="3.4" fill="#0F1419"/><circle cx="32" cy="21" r="2" fill="#6CC79A"/>
 </svg>
