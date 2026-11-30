@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const casosEl = $("#casos-container");
   if (casosEl && has("CASOS_TECNICOS_DATA")) {
     casosEl.innerHTML = CASOS_TECNICOS_DATA.map((c, i) => `
-      <article class="card case spot reveal" ${delay(i)}>
+      <article class="card case spot reveal" id="caso-${String(i + 1).padStart(2, "0")}" ${delay(i)}>
         <div class="case-top"><span>CASO-${String(i + 1).padStart(2, "0")}</span><span class="badge badge-ok">resolvido</span></div>
         <h3>${esc(c.title)}</h3>
         <dl>
@@ -340,7 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const labsEl = $("#labs-container");
   if (labsEl && has("LABS_DATA")) {
     labsEl.innerHTML = LABS_DATA.map((l, i) => `
-      <article class="lab reveal${l.status === "Planejado" ? " is-planned" : ""}" ${delay(i)}>
+      <article class="lab reveal${l.status === "Planejado" ? " is-planned" : ""}" id="${esc(l.code.toLowerCase())}" ${delay(i)}>
         <div class="lab-code">${esc(l.code)}<small>${esc(l.date)}</small></div>
         <div>
           <h3>${esc(l.title)}</h3>

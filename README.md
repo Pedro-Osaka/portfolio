@@ -14,7 +14,7 @@ Um portfólio de TI costuma misturar o que foi feito com o que foi só estudado,
 
 ## Funcionalidades
 
-- Cena 3D no topo: uma infraestrutura em três camadas (rede, serviços Windows e automação) desenhada em canvas com projeção própria, sem bibliotecas. Responde ao cursor, pausa fora da tela e vira um quadro estático com `prefers-reduced-motion`; sem JavaScript, aparece a topologia em SVG.
+- Mapa 3D navegável no topo: três camadas (rede, serviços Windows e projetos) desenhadas em canvas com projeção própria, sem bibliotecas. Arrastar gira a cena com inércia; clicar num elemento abre o projeto, o caso técnico ou a experiência relacionada (também pelo teclado). A cena se enquadra sozinha, pausa fora da tela e vira um quadro estático com `prefers-reduced-motion`; sem JavaScript, aparece a topologia em SVG.
 - Seções de experiência, projetos (em destaque e outros), painel de indicadores, casos técnicos reais, laboratórios, Tech Stack com logotipos oficiais e certificações, todas geradas a partir de um único arquivo de dados.
 - Projetos com capa de arquitetura e, quando o repositório publica uma, a captura real da interface (alternável no cartão), número verificável de testes e status declarado.
 - Painel calculado a partir de `data.js` (tempo em TI, status dos projetos, soma dos testes declarados) e um retrato datado da API do GitHub, sem contadores ao vivo.
