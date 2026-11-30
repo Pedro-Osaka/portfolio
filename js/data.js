@@ -249,7 +249,7 @@ const PROJECTS_DATA = [
     problem: "Portfólios de TI costumam misturar o que foi feito com o que foi só estudado, com barras de nível e contadores sem comprovação.",
     built: [
       "HTML, CSS e JavaScript sem frameworks nem etapa de build, publicado no GitHub Pages.",
-      "Cena 3D da topologia no topo, desenhada em canvas sem bibliotecas, com versão estática para movimento reduzido.",
+      "Mapa 3D navegável no topo, desenhado em canvas sem bibliotecas, com versão estática para movimento reduzido.",
       "Temas claro e escuro, navegação por teclado e metadados de SEO (Open Graph, Schema.org, sitemap)."
     ],
     tests: "Verificações com Playwright (Chromium) a cada publicação: 375, 768, 1024 e 1440 px, temas claro e escuro, console sem erros, sem rolagem horizontal e links respondendo.",

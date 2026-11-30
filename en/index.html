@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedro Henrique da Silva Pereira | IT Support and Infrastructure</title>
+  <meta name="description" content="Portfolio of Pedro Henrique da Silva Pereira: IT support and infrastructure (Windows, Active Directory, GPO, networking) and automation and systems projects in Python and JavaScript.">
+  <meta name="author" content="Pedro Henrique da Silva Pereira">
+  <link rel="canonical" href="https://pedro-osaka.github.io/portfolio/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://pedro-osaka.github.io/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://pedro-osaka.github.io/portfolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://pedro-osaka.github.io/portfolio/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Pedro Henrique da Silva Pereira">
+  <meta property="og:title" content="Pedro Henrique da Silva Pereira | IT Support and Infrastructure">
+  <meta property="og:description" content="IT Support and Infrastructure | Automation and Systems. Experience, projects, support cases and certifications.">
+  <meta property="og:url" content="https://pedro-osaka.github.io/portfolio/en/">
+  <meta property="og:image" content="https://pedro-osaka.github.io/portfolio/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pedro Henrique da Silva Pereira — IT Support and Infrastructure | Automation and Systems">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pedro Henrique da Silva Pereira | IT Support and Infrastructure">
+  <meta name="twitter:description" content="IT Support and Infrastructure | Automation and Systems.">
+  <meta name="twitter:image" content="https://pedro-osaka.github.io/portfolio/assets/images/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#0F1419">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pedro Henrique da Silva Pereira",
+    "jobTitle": "IT Apprentice",
+    "description": "Information Systems student with experience in technical support, Windows Server, Active Directory, GPO and networking, and automation projects in Python and JavaScript.",
+    "url": "https://pedro-osaka.github.io/portfolio/en/",
+    "email": "mailto:contatopedromarketinglab@gmail.com",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Faculdade Dom Bosco (AEDB)" },
+    "knowsAbout": ["Technical support", "Windows Server", "Active Directory", "Group Policy", "TCP/IP networking", "Python", "JavaScript", "AWS"],
+    "sameAs": [
+      "https://www.linkedin.com/in/pedrosilva-sistemas/",
+      "https://github.com/Pedro-Osaka"
+    ]
+  }
+  </script>
+
+  <!-- Aplica o tema antes da pintura para evitar flash e marca que há JavaScript -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { var t = localStorage.getItem("portfolio-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+  </svg>
+
+  <header class="site-header is-home">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Pedro Henrique, home"><span class="brand-mark" aria-hidden="true">PH</span><span class="brand-name">Pedro Henrique</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#sobre">About</a></li>
+          <li><a href="#experiencia">Experience</a></li>
+          <li><a href="#projetos">Projects</a></li>
+          <li><a href="#painel">Dashboard</a></li>
+          <li><a href="#casos">Cases</a></li>
+          <li><a href="#laboratorios">Labs</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contato">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch mono" href="../" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+        <a class="icon-btn" href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener" aria-label="Pedro's GitHub (opens in a new tab)"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme"><svg width="18" height="18" aria-hidden="true"><use href="#i-theme"/></svg></button>
+        <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO ------------------------------------------------------------- -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="availability"><span class="pulse" aria-hidden="true"></span>Open to opportunities · internship or job</p>
+          <p class="mono hero-prompt" aria-hidden="true"><span class="prompt-user">pedro@infra</span>:<span class="prompt-path">~</span>$ whoami</p>
+          <h1 id="hero-title"><span class="h1-first">Pedro Henrique</span> <span class="h1-last">da Silva Pereira</span></h1>
+          <p class="hero-headline">IT Support and Infrastructure <span class="sep" aria-hidden="true">/</span> Automation and Systems</p>
+          <p class="hero-lead">
+            I work on the IT support and infrastructure team of a transportation company, with Windows,
+            Active Directory, GPO and networking. When a problem keeps coming back, I write a tool to solve it:
+            projects in Python and JavaScript, with tests and documentation.
+          </p>
+          <ul class="hero-skills" aria-label="Specialties">
+            <li>Windows Server</li><li>Active Directory</li><li>GPO</li><li>DNS · DHCP</li><li>Networking</li><li>Python</li>
+          </ul>
+          <div class="actions hero-actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a class="btn" href="#projetos"><svg width="18" height="18" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+            <a class="btn" href="../assets/curriculo-pedro-henrique.pdf" download><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>Résumé <span class="btn-hint">PDF · PT</span></a>
+            <a class="btn" href="mailto:contatopedromarketinglab@gmail.com"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+          </div>
+          <p class="hero-alt">In a hurry? <a href="resumo.html">See the 30-second summary →</a></p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="viewport" data-tilt-off>
+            <div class="viewport-bar mono" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span>infra.map</span>
+              <span class="viewport-hint">drag · click to open</span>
+            </div>
+            <div class="scene-wrap">
+              <canvas id="infra-scene" role="img" aria-label="3D map in three layers: network (switch, workstations and an isolated guest Wi-Fi), Windows services (AD DS, DNS, DHCP, GPO and file server) and the published projects. Use the Explore the map list that follows to open each item."></canvas>
+              <div class="scene-fallback">
+        <svg class="hero-topology" viewBox="0 0 410 250" aria-hidden="true" focusable="false">
+          <line class="ht-e" x1="90" y1="30" x2="150" y2="30"/>
+          <line class="ht-e" x1="250" y1="30" x2="310" y2="30"/>
+          <line class="ht-e" x1="200" y1="52" x2="200" y2="118"/>
+          <line class="ht-e" x1="30" y1="118" x2="372" y2="118"/>
+          <line class="ht-e" x1="55" y1="118" x2="55" y2="176"/>
+          <line class="ht-e" x1="150" y1="118" x2="150" y2="176"/>
+          <line class="ht-e" x1="250" y1="118" x2="250" y2="176"/>
+          <line class="ht-e ht-d" x1="345" y1="118" x2="345" y2="176"/>
+          <rect class="ht-n" x="10" y="8" width="80" height="44" rx="9"/><text x="50" y="35">DNS</text>
+          <rect class="ht-n ht-p" x="150" y="8" width="100" height="44" rx="9"/><text x="200" y="35">AD DS</text>
+          <rect class="ht-n" x="310" y="8" width="80" height="44" rx="9"/><text x="350" y="35">GPO</text>
+          <rect class="ht-n" x="10" y="176" width="90" height="44" rx="9"/><text x="55" y="203">WS-01</text>
+          <rect class="ht-n" x="105" y="176" width="90" height="44" rx="9"/><text x="150" y="203">WS-02</text>
+          <rect class="ht-n" x="205" y="176" width="90" height="44" rx="9"/><text x="250" y="203">FILE</text>
+          <rect class="ht-n ht-d" x="300" y="176" width="90" height="44" rx="9"/><text x="345" y="203">AP</text>
+          <circle class="ht-dot" cx="90" cy="30" r="3"/>
+          <circle class="ht-dot" cx="150" cy="30" r="3"/>
+          <circle class="ht-dot" cx="250" cy="30" r="3"/>
+          <circle class="ht-dot" cx="310" cy="30" r="3"/>
+          <circle class="ht-dot" cx="200" cy="52" r="3"/>
+          <circle class="ht-dot" cx="200" cy="118" r="3"/>
+          <circle class="ht-dot" cx="30" cy="118" r="3"/>
+          <circle class="ht-dot" cx="372" cy="118" r="3"/>
+          <circle class="ht-dot" cx="55" cy="118" r="3"/>
+          <circle class="ht-dot" cx="55" cy="176" r="3"/>
+          <circle class="ht-dot" cx="150" cy="118" r="3"/>
+          <circle class="ht-dot" cx="150" cy="176" r="3"/>
+          <circle class="ht-dot" cx="250" cy="118" r="3"/>
+          <circle class="ht-dot" cx="250" cy="176" r="3"/>
+          <text class="ht-l ht-s" x="380" y="122">LAN</text><text class="ht-l" x="345" y="240">guests</text>
+        </svg>
+              </div>
+            </div>
+            <div class="viewport-legend mono" aria-hidden="true">
+              <span><i class="lg lg-line"></i>in use</span>
+              <span><i class="lg lg-dash"></i>isolated / planned</span>
+              <span><i class="lg lg-dot"></i>illustrative traffic</span>
+              <span><i class="lg lg-led"></i>ready</span>
+              <span><i class="lg lg-led lg-led-wip"></i>in progress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero-meta">
+          <div><dt>Role</dt><dd>IT Apprentice · IT team</dd><dd class="meta-sub">Transmargoo · since Apr 2026</dd></div>
+          <div><dt>Education</dt><dd>Information Systems</dd><dd class="meta-sub">4th semester · Faculdade Dom Bosco (AEDB)</dd></div>
+          <div><dt>Location</dt><dd>Resende, RJ, Brazil</dd><dd class="meta-sub">On-site in the region or remote</dd></div>
+          <div><dt>Focus</dt><dd>Support · Infrastructure · Networking</dd><dd class="meta-sub">next step: cybersecurity</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SOBRE ------------------------------------------------------------ -->
+    <section id="sobre" class="section" aria-labelledby="sobre-title">
+      <div class="container about">
+        <figure class="about-photo reveal">
+          <img src="../assets/images/pedro-henrique.jpg" alt="Photo of Pedro Henrique da Silva Pereira" width="800" height="800" loading="lazy" decoding="async">
+          <figcaption class="mono">Resende, RJ · Brazil</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="eyebrow"><span>01</span>About</p>
+          <h2 id="sobre-title">Two sides that complement each other</h2>
+          <p class="lead-text">
+            I study Information Systems at Faculdade Dom Bosco (AEDB). I started in support at the college computer
+            labs and today I am an IT Apprentice (Jovem Aprendiz) on the IT team at Transmargoo, where I support users,
+            maintain Windows workstations and servers and help manage Active Directory and GPO.
+          </p>
+          <div class="about-grid">
+            <div class="about-col">
+              <p class="mono about-tag">infra/</p>
+              <h3>Infrastructure and support</h3>
+              <p>My main track: level 1/2 support, hardware, Windows and Windows Server, Active Directory, GPO, DHCP/DNS and networking.</p>
+            </div>
+            <div class="about-col">
+              <p class="mono about-tag">dev/</p>
+              <h3>Development and automation</h3>
+              <p>Tools that solve problems I run into day to day: a Windows maintenance utility, an academic assistant and a reporting system.</p>
+            </div>
+          </div>
+          <p class="muted small ai-note">
+            I use AI assistants (Claude Code, Codex) in development. The decisions, test validation and review are mine,
+            and every project states what was tested and what is still missing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA ------------------------------------------------------ -->
+    <section id="experiencia" class="section section-alt" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>02</span>Experience</p>
+          <h2 id="exp-title">Experience and education</h2>
+          <p class="section-lead">What I did in each role, with dates. No inflated titles: apprentice and intern, with the real work of each.</p>
+        </div>
+        <ol class="timeline" id="experience-container"></ol>
+        <div class="edu-row" id="education-container"></div>
+      </div>
+    </section>
+
+    <!-- PROJETOS --------------------------------------------------------- -->
+    <section id="projetos" class="section" aria-labelledby="proj-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>03</span>Projects</p>
+          <h2 id="proj-title">Projects</h2>
+          <p class="section-lead">Each project shows the problem, what was built, how it was tested and its current limitations. Statuses reflect the actual state of the code.</p>
+        </div>
+        <ul class="status-legend mono" aria-label="Status legend">
+          <li><span class="sdot sdot-ok"></span>ready to use</li>
+          <li><span class="sdot sdot-wip"></span>in development or being documented</li>
+          <li><span class="sdot sdot-neutral"></span>specification or internal</li>
+        </ul>
+        <div class="project-grid" id="projects-container"></div>
+        <h3 class="group-title">Other projects</h3>
+        <div class="project-grid project-grid--compact" id="projects-others"></div>
+        <p class="section-more"><a href="https://github.com/Pedro-Osaka?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- PAINEL ----------------------------------------------------------- -->
+    <section id="painel" class="section section-alt" aria-labelledby="painel-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>04</span>Dashboard</p>
+          <h2 id="painel-title">Dashboard</h2>
+          <p class="section-lead">Indicators computed from this site's content and the project READMEs. GitHub numbers come from the API every Monday, with the date of the last check.</p>
+        </div>
+        <div class="dash" id="dashboard-container"></div>
+      </div>
+    </section>
+
+    <!-- CASOS ------------------------------------------------------------ -->
+    <section id="casos" class="section" aria-labelledby="casos-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>05</span>Support cases</p>
+          <h2 id="casos-title">Support cases</h2>
+          <p class="section-lead">Real support incidents in a corporate environment, described without names, departments or internal data.</p>
+        </div>
+        <div class="case-grid" id="casos-container"></div>
+      </div>
+    </section>
+
+    <!-- LABS ------------------------------------------------------------- -->
+    <section id="laboratorios" class="section section-alt" aria-labelledby="labs-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>06</span>Labs</p>
+          <h2 id="labs-title">Labs</h2>
+          <p class="section-lead">My own study environment on virtual machines (lab pages are in Portuguese). Only what has documented evidence shows as done.</p>
+        </div>
+        <div class="lab-list" id="labs-container"></div>
+      </div>
+    </section>
+
+    <!-- STACK ------------------------------------------------------------ -->
+    <section id="stack" class="section" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>07</span>Tech Stack</p>
+          <h2 id="stack-title">Technologies and where I used them</h2>
+          <p class="section-lead">The level says where each technology was actually used: at work, in my projects, in a completed course, or still being studied.</p>
+        </div>
+        <ul class="level-legend mono" id="level-legend" aria-label="Level legend"></ul>
+        <div class="stack-panel" id="stack-container"></div>
+        <details class="stack-details">
+          <summary>Where I used each technology, in detail</summary>
+          <div class="tech-groups" id="tech-container"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CERTIFICAÇÕES ---------------------------------------------------- -->
+    <section id="certificacoes" class="section section-alt" aria-labelledby="cert-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>08</span>Certifications</p>
+          <h2 id="cert-title">Certifications</h2>
+          <p class="section-lead">Completed courses. Linked only when there is public verification.</p>
+        </div>
+        <div class="cert-grid" id="cert-container"></div>
+      </div>
+    </section>
+
+    <!-- CONTATO ---------------------------------------------------------- -->
+    <section id="contato" class="section contact-section" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-main">
+            <p class="eyebrow"><span>09</span>Contact</p>
+            <h2 id="contato-title">Let's talk?</h2>
+            <p class="section-lead">Open to internships and jobs in technical support, infrastructure and networking, in the Sul Fluminense region (Rio de Janeiro state, Brazil) or remote.</p>
+            <div class="contact-cards">
+              <a class="contact-card" href="https://www.linkedin.com/in/pedrosilva-sistemas/" target="_blank" rel="noopener">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                <span><strong>LinkedIn</strong><span class="mono">linkedin.com/in/pedrosilva-sistemas</span></span>
+                <svg class="cc-arrow" width="18" height="18" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+              <div class="contact-card contact-card--mail">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg>
+                <a href="mailto:contatopedromarketinglab@gmail.com"><strong>Email</strong><span class="mono">contatopedromarketinglab@gmail.com</span></a>
+                <button type="button" class="copy-btn" data-copy="contatopedromarketinglab@gmail.com" aria-label="Copy email address"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+              </div>
+              <a class="contact-card" href="https://github.com/Pedro-Osaka" target="_blank" rel="noopener">
+                <svg width="22" height="22" aria-hidden="true"><use href="#i-github"/></svg>
+                <span><strong>GitHub</strong><span class="mono">github.com/Pedro-Osaka</span></span>
+                <svg class="cc-arrow" width="18" height="18" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <p class="small muted"><a href="../assets/curriculo-pedro-henrique.pdf" download>Download the résumé (PDF, in Portuguese)</a> · no phone number, for privacy.</p>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Write a message</h3>
+            <p class="muted small">The form opens your email app with the message ready. Nothing is stored on this site.</p>
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" name="subject" placeholder="E.g.: IT support internship">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <button type="submit" class="btn btn-primary">Open in email <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="form-feedback small" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span class="current-year">2026</span> Pedro Henrique da Silva Pereira</span>
+      <span class="mono small">HTML, CSS and JavaScript · 3D scene on canvas, no libraries · GitHub Pages</span>
+      <span class="small"><a href="resumo.html">30-second summary</a> · <a href="#inicio">Back to top ↑</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/data.en.js"></script>
+  <script src="../js/github-stats.js"></script>
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/scene3d.js" defer></script>
+</body>
+</html>

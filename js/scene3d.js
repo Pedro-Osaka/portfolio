@@ -39,6 +39,9 @@
   const coarse = window.matchMedia("(pointer: coarse)");
   const modest = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const PROJECTS = typeof PROJECTS_DATA !== "undefined" ? PROJECTS_DATA : [];
+  const EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+  /* Textos da cena: [português, inglês] */
+  const tr = (pt, en) => (EN ? en : pt);
 
   /* ---------------------------------------------------------------- cores */
   const C = {};
@@ -68,40 +71,40 @@
 
   /* ---------------------------------------------------------------- cena */
   const LAYERS = [
-    { y: -1.32, name: "L1 · REDE" },
-    { y: 0, name: "L2 · SERVIÇOS" },
-    { y: 1.32, name: "L3 · PROJETOS" }
+    { y: -1.32, name: tr("L1 · REDE", "L1 · NETWORK") },
+    { y: 0, name: tr("L2 · SERVIÇOS", "L2 · SERVICES") },
+    { y: 1.32, name: tr("L3 · PROJETOS", "L3 · PROJECTS") }
   ];
   const H = 1.42; // meia-largura das placas
 
   const project = (id) => PROJECTS.find(p => p.id === id);
-  const tone = (status) => /Funcional|Conclu|Publicado/.test(status || "") ? "ok" : /WIP|documenta|andamento/.test(status || "") ? "wip" : "neutral";
+  const tone = (status) => /Funcional|Conclu|Publicado|Working|Completed|Published|Solved|Resolvido/.test(status || "") ? "ok" : /WIP|documenta|andamento|documented/.test(status || "") ? "wip" : "neutral";
 
   /* Cada nó: camada, posição, tamanho, rótulo e o destino do clique.
      proj: id em PROJECTS_DATA (título e status vêm de lá). */
   const NODES = [
-    { id: "sw",   layer: 0, x: 0,     z: -.1,  w: .78, d: .34, h: .14, label: "SWITCH",  href: "#experiencia", title: "Rede e cabeamento", sub: "Cabeamento e crimpagem nos laboratórios da AEDB" },
-    { id: "ws1",  layer: 0, x: -1.0,  z: .8,   w: .36, d: .28, h: .22, label: "WS-01",   href: "#experiencia", title: "Estações Windows", sub: "Atendimento N1 e manutenção de estações" },
-    { id: "ws2",  layer: 0, x: -.42,  z: 1.02, w: .36, d: .28, h: .22, label: "WS-02",   href: "#experiencia", title: "Estações Windows", sub: "Atendimento N1 e manutenção de estações" },
-    { id: "prn",  layer: 0, x: .4,    z: 1.0,  w: .34, d: .28, h: .18, label: "PRN",     href: "#experiencia", title: "Impressoras e periféricos", sub: "Suporte no dia a dia da Transmargoo" },
-    { id: "gw",   layer: 0, x: .95,   z: -.8,  w: .42, d: .3,  h: .16, label: "GATEWAY", href: "#experiencia", title: "Gateway", sub: "Correção de conflito de IP entre roteador e gateway" },
-    { id: "ap",   layer: 0, x: 1.08,  z: .38,  w: .26, d: .26, h: .2,  label: "WI-FI",   href: "#experiencia", title: "Wi-Fi de visitantes", sub: "Isolado da rede interna", ghost: true },
+    { id: "sw",   layer: 0, x: 0,     z: -.1,  w: .78, d: .34, h: .14, label: "SWITCH",  href: "#experiencia", title: tr("Rede e cabeamento", "Network and cabling"), sub: tr("Cabeamento e crimpagem nos laboratórios da AEDB", "Cabling and crimping in the AEDB computer labs") },
+    { id: "ws1",  layer: 0, x: -1.0,  z: .8,   w: .36, d: .28, h: .22, label: "WS-01",   href: "#experiencia", title: tr("Estações Windows", "Windows workstations"), sub: tr("Atendimento N1 e manutenção de estações", "Level 1 support and workstation maintenance") },
+    { id: "ws2",  layer: 0, x: -.42,  z: 1.02, w: .36, d: .28, h: .22, label: "WS-02",   href: "#experiencia", title: tr("Estações Windows", "Windows workstations"), sub: tr("Atendimento N1 e manutenção de estações", "Level 1 support and workstation maintenance") },
+    { id: "prn",  layer: 0, x: .4,    z: 1.0,  w: .34, d: .28, h: .18, label: "PRN",     href: "#experiencia", title: tr("Impressoras e periféricos", "Printers and peripherals"), sub: tr("Suporte no dia a dia da Transmargoo", "Day-to-day support at Transmargoo") },
+    { id: "gw",   layer: 0, x: .95,   z: -.8,  w: .42, d: .3,  h: .16, label: "GATEWAY", href: "#experiencia", title: "Gateway", sub: tr("Correção de conflito de IP entre roteador e gateway", "Fixed an IP conflict between router and gateway") },
+    { id: "ap",   layer: 0, x: 1.08,  z: .38,  w: .26, d: .26, h: .2,  label: "WI-FI",   href: "#experiencia", title: tr("Wi-Fi de visitantes", "Guest Wi-Fi"), sub: tr("Isolado da rede interna", "Isolated from the internal network"), ghost: true },
     { id: "dc",   layer: 1, x: 0,     z: 0,    w: .44, d: .44, h: .78, label: "AD DS",   href: "#projeto-lab-active-directory", proj: "lab-active-directory", primary: true },
-    { id: "dns",  layer: 1, x: -.95,  z: -.6,  w: .34, d: .34, h: .38, label: "DNS",     href: "#lab-001", title: "LAB-001 · Domínio AD", sub: "DNS e DHCP no laboratório em VirtualBox", status: "Em documentação" },
-    { id: "dhcp", layer: 1, x: -.95,  z: .6,   w: .34, d: .34, h: .38, label: "DHCP",    href: "#caso-02", title: "Caso técnico", sub: "Conflito de IP após a entrada de novos equipamentos", status: "Resolvido" },
-    { id: "gpo",  layer: 1, x: .95,   z: -.6,  w: .34, d: .34, h: .38, label: "GPO",     href: "#caso-01", title: "Caso técnico", sub: "Logon lento causado por GPOs sobrepostas", status: "Resolvido" },
-    { id: "file", layer: 1, x: .95,   z: .6,   w: .38, d: .38, h: .46, label: "FILE",    href: "#caso-03", title: "Caso técnico", sub: "Acesso indevido a uma pasta compartilhada", status: "Resolvido" },
-    { id: "hub",  layer: 2, x: 0,     z: 0,    w: .34, d: .34, h: .14, label: "GITHUB",  href: "#projetos", title: "Projetos no GitHub", sub: "Todos os projetos, com status declarado", hub: true },
+    { id: "dns",  layer: 1, x: -.95,  z: -.6,  w: .34, d: .34, h: .38, label: "DNS",     href: "#lab-001", title: tr("LAB-001 · Domínio AD", "LAB-001 · AD domain"), sub: tr("DNS e DHCP no laboratório em VirtualBox", "DNS and DHCP in the VirtualBox lab"), status: tr("Em documentação", "Being documented") },
+    { id: "dhcp", layer: 1, x: -.95,  z: .6,   w: .34, d: .34, h: .38, label: "DHCP",    href: "#caso-02", title: tr("Caso técnico", "Support case"), sub: tr("Conflito de IP após a entrada de novos equipamentos", "IP conflict after new devices were added"), status: tr("Resolvido", "Solved") },
+    { id: "gpo",  layer: 1, x: .95,   z: -.6,  w: .34, d: .34, h: .38, label: "GPO",     href: "#caso-01", title: tr("Caso técnico", "Support case"), sub: tr("Logon lento causado por GPOs sobrepostas", "Slow logon caused by overlapping GPOs"), status: tr("Resolvido", "Solved") },
+    { id: "file", layer: 1, x: .95,   z: .6,   w: .38, d: .38, h: .46, label: "FILE",    href: "#caso-03", title: tr("Caso técnico", "Support case"), sub: tr("Acesso indevido a uma pasta compartilhada", "Unauthorized access to a shared folder"), status: tr("Resolvido", "Solved") },
+    { id: "hub",  layer: 2, x: 0,     z: 0,    w: .34, d: .34, h: .14, label: "GITHUB",  href: "#projetos", title: tr("Projetos no GitHub", "Projects on GitHub"), sub: tr("Todos os projetos, com status declarado", "All projects, each with a declared status"), hub: true },
     { id: "kzn",  layer: 2, x: -.98,  z: .55,  w: .38, d: .38, h: .38, label: "KAIZEN",  href: "#projeto-kaizen-tech", proj: "kaizen-tech" },
     { id: "flt",  layer: 2, x: -.98,  z: -.62, w: .38, d: .38, h: .32, label: "FLEET",   href: "#projeto-fleet-report-demo", proj: "fleet-report-demo" },
     { id: "cai",  layer: 2, x: .98,   z: -.62, w: .38, d: .38, h: .36, label: "CAMPUS AI", href: "#projeto-campus-ai", proj: "campus-ai" },
     { id: "i360", layer: 2, x: .98,   z: .55,  w: .38, d: .38, h: .3,  label: "INCLUSÃO 360°", href: "#projeto-inclusao-360", proj: "inclusao-360" },
-    { id: "prt",  layer: 2, x: 0,     z: 1.05, w: .38, d: .3,  h: .24, label: "PORTFÓLIO", href: "#projeto-portfolio", proj: "portfolio" }
+    { id: "prt",  layer: 2, x: 0,     z: 1.05, w: .38, d: .3,  h: .24, label: tr("PORTFÓLIO", "PORTFOLIO"), href: "#projeto-portfolio", proj: "portfolio" }
   ];
   NODES.forEach(n => {
     const p = n.proj && project(n.proj);
     if (p) { n.title = p.title; n.sub = p.summary.split(/[.:]/)[0]; n.status = p.status; }
-    n.tone = n.status ? (n.status === "Resolvido" ? "ok" : tone(n.status)) : "ok";
+    n.tone = n.status ? tone(n.status) : "ok";
     if (n.layer === 2 && !n.hub) n.study = n.tone === "wip";
   });
   const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
@@ -406,7 +409,7 @@
     if (!n) { tip.classList.remove("is-on"); return; }
     const cls = n.tone === "wip" ? "badge-wip" : n.tone === "neutral" ? "badge-neutral" : "badge-ok";
     const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    tip.innerHTML = `<span class="st-title">${esc(n.title || n.label)}</span>${n.status ? `<span class="badge ${cls}">${esc(n.status)}</span>` : ""}<span class="st-sub">${esc(n.sub || "")}</span><span class="st-go mono">${coarse.matches ? "toque" : "clique"} para abrir →</span>`;
+    tip.innerHTML = `<span class="st-title">${esc(n.title || n.label)}</span>${n.status ? `<span class="badge ${cls}">${esc(n.status)}</span>` : ""}<span class="st-sub">${esc(n.sub || "")}</span><span class="st-go mono">${coarse.matches ? tr("toque", "tap") : tr("clique", "click")} ${tr("para abrir", "to open")} →</span>`;
     tip.classList.add("is-on");
   };
   const positionTip = () => {
@@ -568,11 +571,11 @@
   const controls = document.createElement("div");
   controls.className = "scene-controls";
   controls.setAttribute("role", "group");
-  controls.setAttribute("aria-label", "Vista do mapa 3D");
+  controls.setAttribute("aria-label", tr("Vista do mapa 3D", "3D map view"));
   controls.innerHTML = `
-    <button type="button" data-view="persp" aria-pressed="true">Perspectiva</button>
-    <button type="button" data-view="top" aria-pressed="false">De cima</button>
-    <button type="button" data-view="explode" aria-pressed="false">Separar camadas</button>`;
+    <button type="button" data-view="persp" aria-pressed="true">${tr("Perspectiva", "Perspective")}</button>
+    <button type="button" data-view="top" aria-pressed="false">${tr("De cima", "Top view")}</button>
+    <button type="button" data-view="explode" aria-pressed="false">${tr("Separar camadas", "Split layers")}</button>`;
   wrap.appendChild(controls);
   const TOP = PITCH_MAX - BASE_PITCH - .02;
   function syncButtons() {
@@ -596,7 +599,7 @@
   // lista para teclado e leitores de tela
   const nav = document.createElement("ul");
   nav.className = "scene-nav";
-  nav.setAttribute("aria-label", "Explorar o mapa");
+  nav.setAttribute("aria-label", tr("Explorar o mapa", "Explore the map"));
   nav.innerHTML = NODES.filter(n => n.href).map(n => `<li><a href="${n.href}" data-node="${n.id}">${n.label} — ${(n.title || "").replace(/</g, "&lt;")}</a></li>`).join("");
   wrap.appendChild(nav);
   nav.addEventListener("focusin", (e) => { const a = e.target.closest("a"); if (a) { lastInteract = performance.now(); setHover(byId[a.dataset.node]); } });

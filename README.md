@@ -18,6 +18,10 @@ Um portfólio de TI costuma misturar o que foi feito com o que foi só estudado,
 - Seções de experiência, projetos (em destaque e outros), painel de indicadores, casos técnicos reais, laboratórios, Tech Stack com logotipos oficiais e certificações, todas geradas a partir de um único arquivo de dados.
 - Projetos com capa de arquitetura e, quando o repositório publica uma, a captura real da interface (alternável no cartão), número verificável de testes e status declarado.
 - Painel calculado a partir de `data.js` (tempo em TI, status dos projetos, soma dos testes declarados) e um retrato datado da API do GitHub, sem contadores ao vivo.
+- Casos técnicos com esquema "antes e depois" em SVG, só com o que o texto do caso descreve.
+- `resumo.html`: versão de 30 segundos para quem chega com pressa (experiência, 3 entregas, stack por nível, projetos e contato).
+- Versão em inglês em `en/`, com troca PT/EN no topo e `hreflang` para buscadores.
+- Números do GitHub no Painel atualizados toda segunda por uma GitHub Action ([`github-stats.yml`](.github/workflows/github-stats.yml) + [`tools/github_stats.py`](tools/github_stats.py)), que grava `js/github-stats.js` e pede a publicação no Pages.
 - Microinterações discretas: entrada ao rolar, inclinação 3D e luz que segue o cursor nos cartões (só em mouse), barra de progresso e navegação que destaca a seção atual.
 - Cada projeto mostra problema, o que existe, testes e limitações, com link para o repositório e, quando há, para a demo.
 - Temas claro e escuro: segue o sistema e guarda a escolha do visitante.
@@ -43,7 +47,13 @@ A identidade visual (cores, tipografia e as capas dos projetos) é a mesma do pe
 index.html            página principal (marcação das seções)
 js/data.js            todo o conteúdo: experiência, projetos, casos, labs, tecnologias, certificações
 js/script.js          renderização a partir de data.js, painel, tema, menu, microinterações e formulário (mailto)
-js/scene3d.js         cena 3D do topo (canvas, sem dependências)
+js/scene3d.js         mapa 3D do topo (canvas, sem dependências)
+js/diagrams.js        esquemas antes/depois dos casos técnicos
+js/github-stats.js    números do GitHub (gerado pela Action)
+js/data.en.js         conteúdo em inglês (gerado)
+en/                   páginas em inglês (geradas)
+resumo.html           resumo em 30 segundos
+tools/                geradores: números do GitHub, conteúdo e páginas em inglês
 css/style.css         estilos e tokens de design (tema claro e escuro)
 labs/                 páginas dos laboratórios
 blog/                 notas de estudo não listadas (noindex), mantidas com aviso de uso de IA
@@ -52,7 +62,14 @@ _source/              fontes do currículo e da imagem Open Graph (ignorado pelo
 docs/assets/          imagens deste README
 ```
 
-Para atualizar o conteúdo, edite apenas `js/data.js`. Os números do GitHub no painel ficam em `GITHUB_SNAPSHOT`: atualize os valores e a data juntos, a partir do bloco de estatísticas do perfil. Um projeto com `featured: true` e `cover` aparece no grupo principal; com `shot`, ganha a alternância para a captura real.
+Para atualizar o conteúdo, edite `js/data.js`. A versão em inglês (`en/`) é gerada a partir do português:
+
+```bash
+node tools/build_en_data.js     # js/data.en.js a partir de js/data.js + tools/data.en.json (lista o que ficou sem tradução)
+python tools/build_en_page.py   # en/index.html e en/resumo.html a partir das páginas em português
+```
+
+Texto novo em `data.js` precisa da tradução correspondente em `tools/data.en.json`; texto novo no HTML, de um par em `tools/build_en_page.py` (o script para se algum trecho não for encontrado). Os números do GitHub no painel ficam em `GITHUB_SNAPSHOT`: atualize os valores e a data juntos, a partir do bloco de estatísticas do perfil. Um projeto com `featured: true` e `cover` aparece no grupo principal; com `shot`, ganha a alternância para a captura real.
 
 ## Como executar
 
@@ -72,6 +89,8 @@ $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 & $edge --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 `
   --screenshot="$PWD\assets\images\og-cover.png" "file:///$PWD/_source/og-cover.html"
 ```
+
+A imagem de compartilhamento usa `_source/og-scene.png`, um quadro real do mapa 3D (no navegador, na página publicada: `document.getElementById("infra-scene").toDataURL()`).
 
 As capas dos projetos vêm do gerador em [`Pedro-Osaka/brand`](https://github.com/Pedro-Osaka/Pedro-Osaka/tree/main/brand), reduzidas para 1280×640.
 
